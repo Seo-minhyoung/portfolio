@@ -50,7 +50,8 @@ Serve the folder, don't open the file directly (covers won't load from `file://`
 `python3 -m http.server 8000` in this folder, then open `http://localhost:8000` in Safari and Chrome. Check: wave motion, popup blur, all covers show photos, phone layout (≤760px).
 
 ## Hosting
-- Live at https://seo-minhyoung.github.io/portfolio/ (GitHub Pages, public repo github.com/Seo-minhyoung/portfolio, branch `main`, root folder). Set up Dec 2026.
+- Live at **https://whoismika.fun** (domain bought on Cloudflare; DNS there: 4 A records 185.199.108–111.153 + CNAME www → seo-minhyoung.github.io, all "DNS only" grey cloud). GitHub Pages from public repo github.com/Seo-minhyoung/portfolio, branch `main`, root folder, `CNAME` file = whoismika.fun, HTTPS enforced. The old github.io address redirects. Set up Dec 2026.
+- Keep the `CNAME` file; deleting it disconnects the domain.
 - After every change: commit, then `git push` (GitHub CLI is at `~/.local/bin/gh`, signed in as Seo-minhyoung). The live site updates about a minute after the push.
 
 ## Not done yet
