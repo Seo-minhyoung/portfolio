@@ -42,6 +42,7 @@ Popup images go in `works/` as JPEGs about 1600–1920px wide.
 - Wordmark is smaller on desktop and sits under the nav; the category row follows right below it.
 - Camera fov is 40 everywhere; on wide windows it turns sideways (`az`) so the row crosses the whole screen.
 - `clearRow()` runs on load and resize. Desktop (>760px): pins the front book to the bottom-right corner (`EDGE` px margin, via `setViewOffset` pan) and backs the camera off (`dolly`) only as far as needed to keep the books clear of the category row. Phone: lowers the row until it clears the categories.
+- Cursor is orange (`--cur` arrow, `--hand` dot over clickable things and books), same orange as the Coming Soon book (#e8641c).
 - The "Sample projects shown…" notice was removed at the owner's request.
 
 ## Checking it
