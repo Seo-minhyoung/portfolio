@@ -44,6 +44,7 @@ Popup images go in `works/` as JPEGs about 1600–1920px wide.
 - `clearRow()` runs on load and resize. Desktop (>760px): pins the front book to the bottom-right corner (`EDGE` px margin, via `setViewOffset` pan) and backs the camera off (`dolly`) only as far as needed to keep the books clear of the category row. Phone: lowers the row until it clears the categories. Desktop starts from `DESK_DOLLY` = -.42 (bigger books, owner's request) and the row keeps trailing off past the left edge (owner tried ending it at the edge and preferred the long row).
 - Phone: swipe sideways to flow through the books (`off`, `placeBooks()`); the row loops endlessly, a flick keeps it moving a little. Taps still open books (moves over 8px are not taps).
 - Cursor is orange: PNG images in `cursor/` (arrow, dot over clickable things; books add `body.hand`), 1x + @2x via image-set. SVG data-URL cursors did not show in the owner's desktop browser, so keep PNG, same orange as the Coming Soon book (#e8641c).
+- Image protection (owner's request): right-click menu, dragging and iPhone long-press save are blocked on images and the book canvas (`contextmenu`/`dragstart` handlers, `-webkit-touch-callout:none`). Deterrent only: screenshots and the public repo still expose the files.
 - The "Sample projects shown…" notice was removed at the owner's request.
 
 ## Checking it
