@@ -94,7 +94,7 @@ window.PROJECTS = [
     summary: "A soft-meets-sharp look for the 25 S/S season: a ruffled white lace blouse over a black satin bubble skirt, slouchy black leg warmers and burgundy patent slingbacks, tied together with a studded burgundy patent shoulder bag and tattoo-print sheer tights.",
     cover: "works/c-timid-freak.jpg",
     images: ["works/timid-freak-3.jpg", "works/timid-freak-1.jpg", "works/timid-freak-2.jpg", "works/timid-freak-4.jpg", "works/timid-freak-5.jpg", "works/timid-freak-11.jpg", "works/timid-freak-9.jpg", "works/timid-freak-10.jpg", "works/timid-freak-6.jpg", "works/timid-freak-7.jpg", "works/timid-freak-8.jpg"],
-    link: "https://timidfreak.com", linkLabel: "Visit Timid Freak", color: "", accent: "" },  // linkLabel = 링크 버튼 글자 (비우면 View full project)
+    link: "https://timidfreak.com", linkLabel: "Visit Timid Freak", reel: "https://www.instagram.com/reel/DG-0Oa2vSLB/", color: "", accent: "" },  // linkLabel = 링크 버튼 글자 (비우면 View full project)
   { title: "dita ‘My Favorite View’ MV", year: "Aug 2026", category: "Film & Music Video", role: "Co-Creative Director & Styling Director", tools: "Concept: leaving a toxic relationship, finding herself again · Mood: bright pastels, romantic, European",
     credits: ["Executive Producer & Co-Creative Director: Jihyung Kim", "Executive Producer: Aibanco", "Director: Michael W. Zhang", "Assistant Director: Hyungseop Kim", "Producers: Dongkyu Hwang, Alex Minivan", "Director of Photography: Bryan Tran", "Co-Creative Director: Yejin Kim"],
     summary: "A girl stepping out of a toxic relationship and finding herself again, told through bright pastels and a romantic, European sensibility. Soft ivory, a pearl hair clip and delicate layered pearl necklaces against a pink room of florals and gilded frames keep the mood light, tender and self-possessed.",
@@ -617,7 +617,7 @@ function openProject(pi, bookIndex) {
     <h2 id="m-title">${esc(p.title)}</h2>${p.soon ? '<p class="sum">New work is on the way.</p>' : ''}
     ${S.showSummary && p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ''}
     <dl>${p.role ? `<dt>Role</dt><dd>${esc(p.role)}</dd>` : ''}${!p.soon && (p.location || S.location) ? `<dt>Location</dt><dd>${esc(p.location || S.location)}</dd>` : ''}${p.tools ? `<dt>Details</dt><dd>${esc(p.tools)}</dd>` : ''}${p.credits ? `<dt>Credits</dt><dd>${[].concat(p.credits).map(esc).join('<br>')}</dd>` : ''}</dl>
-    <div class="acts">${p.video ? `<a class="pill" href="${esc(p.video)}" target="_blank" rel="noopener">Watch the film ↗</a>` : ''}${p.link ? `<a class="pill" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'View full project')} ↗</a>` : ''}</div>
+    <div class="acts">${p.video ? `<a class="pill" href="${esc(p.video)}" target="_blank" rel="noopener">Watch the film ↗</a>` : ''}${p.link ? `<a class="pill" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'View full project')} ↗</a>` : ''}${p.reel ? `<a class="pill" href="${esc(p.reel)}" target="_blank" rel="noopener">Watch the reel ↗</a>` : ''}</div>
     <div class="pn"><button data-go="-1">← Previous</button><button data-go="1">Next →</button></div>`;
   show();
 }
