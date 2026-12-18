@@ -445,7 +445,7 @@ for (let i = 0; i < N; i++) {
 }
 const meshes = books.map(b => b.mesh);
 const slot = (g, p) => g.position.set(1.55 - p * GAP, -1.12, .9 - p * GAP * .4); // 줄에서 p번째 자리
-function placeBooks() { for (const b of books) slot(b.g, ((b.i - off + 1) % N + N) % N - 1); }
+function placeBooks() { for (const b of books) slot(b.g, innerWidth > 760 ? b.i : ((b.i - off + 1) % N + N) % N - 1); } // 컴퓨터는 고정, 휴대폰만 순환
 placeBooks();
 const near = new THREE.Object3D(), far = new THREE.Object3D(); slot(near, 1); scene.add(near, far); // 물결이 오가는 기준점
 
@@ -476,19 +476,19 @@ function fitRow() {
       }
       tx = innerWidth - EDGE - mx; ty = innerHeight - EDGE - my;
     }
-    // 컴퓨터: 왼쪽 끝에서 잘리는 책부터는 숨김 → 줄이 화면 왼쪽 끝에서 깔끔하게 끝남
+    // 책 줄은 왼쪽 화면 밖까지 쭉 이어짐 (NV = 물결 기준점용: 화면 왼쪽 끝 근처의 책)
     NV = N;
     if (desk) for (const b of books) {
-      const a = topY(b.g, -.5 * BS, .75 * BS), c = topY(b.g, .5 * BS, -.75 * BS);
-      if (Math.min(a[0], c[0]) + tx < EDGE) { NV = Math.max(4, b.i); break; }
+      const a = topY(b.g, -.5 * BS, .75 * BS);
+      if (a[0] + tx < EDGE) { NV = Math.max(4, b.i); break; }
     }
     let hit = false;
-    for (const b of books.slice(0, NV)) {
+    for (const b of books) {
       const LIFT = desk ? .1 : .3; // 물결로 올라온 높이까지 여유
       const a = topY(b.g, -.5 * BS, .75 * BS + LIFT), c = topY(b.g, .5 * BS, .75 * BS + LIFT); // +.3 = 물결로 살짝 올라온 높이까지 여유
       if (Math.max(a[0], c[0]) + tx > L && Math.min(a[0], c[0]) + tx < R && Math.min(a[1], c[1]) + ty < B) { hit = true; break; }
     }
-    if (!hit || dolly > 2) { pan = [tx, ty]; setCam(); books.forEach(b => b.mesh.visible = b.i < NV); break; }
+    if (!hit || dolly > 2) { pan = [tx, ty]; setCam(); break; }
     if (desk) dolly += .02; else look.y += .02;
     setCam();
   }
