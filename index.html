@@ -47,7 +47,7 @@ window.SITE = {
   email: "you@example.com",                // 연락처 이메일 (지금은 사이트에 안 보임)
   instagram: "dat.sfunn",                  // About에 보이는 인스타그램 아이디 (@ 없이)
   cv: "",                                  // CV 파일 경로나 링크. 예: "files/cv.pdf"
-  about: "I am a stylist and creative director who has been working in Seoul since 2024. I spent 2024 to 2026 with TAMF, and along the way have styled music videos, brand lookbooks and editorials. My work lives between the ’90s and Y2K, in moods of grunge, street, glam, indie sleaze and pop, but what I do best is building worlds: every project gets its own characters, story and logic, and every look has a reason to be there.",
+  about: "I’m a freelance stylist and creative director based in Seoul. My work spans music videos, brand lookbooks, editorials, and personal projects. From 2024 to 2026, I worked with TAMF on model portfolios and brand lookbooks.\n\nI draw from the ’90s and Y2K, with a soft spot for grunge, streetwear, glam, indie sleaze, and pop. I build a world around each project. Every look belongs to someone with a life outside the frame.",
   location: "Seoul, South Korea",          // 모든 작업의 촬영 위치 (작업마다 다르면 그 작업에 location: "..." 을 적으세요)
   showSummary: false,                      // 작업 팝업에 설명 문단을 보이려면 true
   education: "Bachelor of Fashion (Fashion Business), Feb 2025",
@@ -696,7 +696,7 @@ function openIndex(cat) {
 }
 function openAbout() {
   panel.classList.add('text'); cur = -1; sel = -1;
-  info.innerHTML = `<p class="meta">Who is Mika…</p><h2 id="m-title" class="name">${esc(S.fullName || S.name)}</h2><p class="sum">${esc(S.about)}</p>
+  info.innerHTML = `<p class="meta">Who is Mika…</p><h2 id="m-title" class="name">${esc(S.fullName || S.name)}</h2>${String(S.about).split(/\n\s*\n/).map(t => `<p class="sum">${esc(t)}</p>`).join('')}
     <dl>${S.education ? `<dt>Education</dt><dd>${esc(S.education)}</dd>` : ''}${S.instagram ? `<dt>Instagram</dt><dd><a href="https://www.instagram.com/${esc(S.instagram)}/" target="_blank" rel="noopener">@${esc(S.instagram)}</a></dd>` : ''}</dl>
     ${S.cv ? `<a class="pill" href="${esc(S.cv)}" target="_blank" rel="noopener">View CV ↗</a>` : ''}`;
   show();
