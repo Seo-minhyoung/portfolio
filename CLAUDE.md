@@ -50,6 +50,6 @@ Serve the folder, don't open the file directly (covers won't load from `file://`
 
 ## Not done yet
 - Visual Archive: all 4 real (KANDI 25 F/W, Hey Girl album cover, Timid Freak 25 S/S, dita ‘R.I.P’ Visualiser). Image & Styling: 3 real (Yee Yeon Profile, Ewoll Profile, Shana Personal Work). The last sample was turned into a "Coming Soon" placeholder (`soon: true`, orange cover, first in PROJECTS so it is the front book and top of the Work list).
-- Timid Freak 25 S/S: 5 photos in so far (`works/timid-freak-1…5.jpg`, `-3` is the main/cover shot); the owner has more to add later.
+- Timid Freak 25 S/S: 8 photos in so far (`works/timid-freak-1…8.jpg`, `-3` is the main/cover shot); the owner has more to add later.
 - About: intro text is a draft for the owner to refine; Instagram @dat.sfunn shown instead of email; education has no university name yet; CV link not set.
 - Hosting (GitHub Pages / Vercel / Netlify) not set up yet.
