@@ -20,6 +20,7 @@ a,button,[role=button],label,select,body.hand,body.hand canvas{cursor:url(cursor
 button{background:none;border:0;color:inherit;font:inherit;padding:0}
 /* 이미지 보호: 끌어서 저장·길게 눌러 저장·선택 막기 */
 img,canvas{-webkit-user-drag:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+img{pointer-events:none} /* 마우스가 사진 자체에 닿지 않아 '이미지 저장/복사' 메뉴가 생기지 않음 */
 a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -518,7 +519,7 @@ function hideTip() { tip.style.opacity = 0; hovered = null; hoverBook = -1; docu
 function onUI(t) { return t.closest && t.closest('button,a,.modal,.sr'); }
 let down = null;
 /* 이미지 보호: 사진·책 위에서 오른쪽 클릭(이미지 저장/복사) 메뉴와 끌어 놓기를 막음 */
-addEventListener('contextmenu', e => { if (e.target.closest && (e.target.closest('img,canvas,.slide,.modal') || !onUI(e.target))) e.preventDefault(); });
+addEventListener('contextmenu', e => { if (e.target.closest && (e.target.closest('img,canvas,.slide,.modal') || !onUI(e.target))) e.preventDefault(); }, true);
 addEventListener('dragstart', e => { if (e.target.tagName === 'IMG') e.preventDefault(); });
 /* ---------- 휴대폰: 책 줄을 옆으로 밀어 넘겨 보기 ---------- */
 const phone = () => innerWidth <= 760;
