@@ -49,8 +49,11 @@ Popup images go in `works/` as JPEGs about 1600–1920px wide.
 Serve the folder, don't open the file directly (covers won't load from `file://`):
 `python3 -m http.server 8000` in this folder, then open `http://localhost:8000` in Safari and Chrome. Check: wave motion, popup blur, all covers show photos, phone layout (≤760px).
 
+## Hosting
+- Live at https://seo-minhyoung.github.io/portfolio/ (GitHub Pages, public repo github.com/Seo-minhyoung/portfolio, branch `main`, root folder). Set up Dec 2026.
+- After every change: commit, then `git push` (GitHub CLI is at `~/.local/bin/gh`, signed in as Seo-minhyoung). The live site updates about a minute after the push.
+
 ## Not done yet
 - Visual Archive: all 4 real (KANDI 25 F/W, Hey Girl album cover, Timid Freak 25 S/S, dita ‘R.I.P’ Visualiser). Image & Styling: 3 real (Yee Yeon Profile, Ewoll Profile, Shana Personal Work). The last sample was turned into a "Coming Soon" placeholder (`soon: true`, orange cover, first in PROJECTS so it is the front book and top of the Work list).
 - Timid Freak 25 S/S: 11 photos in so far (`works/timid-freak-1…11.jpg`, `-3` is the main/cover shot); the owner has more to add later.
 - About: intro text is a draft for the owner to refine; Instagram @dat.sfunn shown instead of email; education has no university name yet; CV link not set.
-- Hosting (GitHub Pages / Vercel / Netlify) not set up yet.
