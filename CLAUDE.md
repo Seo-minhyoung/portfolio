@@ -6,7 +6,7 @@ The owner is not a coder: explain things simply, in Korean, and make the changes
 ## What it is
 - One page, `index.html`: black page, big serif wordmark "by. mika" (`SITE.wordmark`; `SITE.name` "Mika" stays the tab title), and a diagonal row of 24 3D hardcover books (`N`, size `BS` = 1.3, spacing `GAP` = .72) (Three.js r160 from jsDelivr via an import map).
 - Books rise in a springy wave under the cursor. Clicking a book opens a popup: gallery (or a YouTube play button first, for videos) on the left; date · category, title, Role, Details, Credits, "Watch the film" on the right.
-- Nav: Work (list of all projects), "Who is mika?" (the About popup; owner renamed it from About). Contact / Email / View CV were removed at the owner's request.
+- Nav: Work (list of all projects), "Who is Mika…" (the About popup; owner renamed it from About). Contact / Email / View CV were removed at the owner's request.
 - Category row under the wordmark: All works, Film & Music Video, Visual Archive, Image & Styling. Hovering one lifts its books; clicking pins that category's books raised (cursor wave off) so they are easy to click; click it again, All works, empty space or Esc to unpin.
 - **Books = featured works only; Work list = full archive.** A project with `featured: false` stays in the Work list (and Previous/Next, newest first) but gets no book. Books repeat the featured works in PROJECTS order around the 24 books. The owner changes the featured set from time to time.
 

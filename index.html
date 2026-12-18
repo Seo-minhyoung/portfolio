@@ -154,7 +154,7 @@ window.PROJECTS = [
   <a class="logo" href="#" id="home"><span class="lt"><b id="logo-name">Stylist &amp; Creative Director</b><small id="logo-sub"></small></span></a>
   <nav class="mid">
     <button data-open="index">Work <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1l4 4 4-4"/></svg></button>
-    <button data-open="about">Who is mika?</button>
+    <button data-open="about">Who is Mika…</button>
   </nav>
 </header>
 
@@ -636,7 +636,7 @@ function openIndex(cat) {
 }
 function openAbout() {
   panel.classList.add('text'); cur = -1; sel = -1;
-  info.innerHTML = `<p class="meta">Who is mika?</p><h2 id="m-title" class="name">${esc(S.fullName || S.name)}</h2><p class="sum">${esc(S.about)}</p>
+  info.innerHTML = `<p class="meta">Who is Mika…</p><h2 id="m-title" class="name">${esc(S.fullName || S.name)}</h2><p class="sum">${esc(S.about)}</p>
     <dl>${S.education ? `<dt>Education</dt><dd>${esc(S.education)}</dd>` : ''}${S.instagram ? `<dt>Instagram</dt><dd><a href="https://www.instagram.com/${esc(S.instagram)}/" target="_blank" rel="noopener">@${esc(S.instagram)}</a></dd>` : ''}</dl>
     ${S.cv ? `<a class="pill" href="${esc(S.cv)}" target="_blank" rel="noopener">View CV ↗</a>` : ''}`;
   show();
