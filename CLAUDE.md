@@ -13,7 +13,7 @@ The owner is not a coder: explain things simply, in Korean, and make the changes
 ## Where content lives
 Everything editable is in the `<script>` near the top of `index.html`:
 - `window.SITE`: name, logo text, email, CV link, about text, education, `certifications` (array, one per line, `Name, Issuer, Year`; shown under Education in the About popup), `location` (shown as "Location" under Role in every popup; a project's own `location` overrides it), `showSummary` (false = description paragraph hidden in popups; summaries are kept in the data).
-- `window.PROJECTS`: one object per work: `title, year (date), category, role, tools (shown as "Details"), credits (array, one line each), summary, cover, images, video, link` (+ optional `linkLabel`: the link button's text, default "View full project"; Timid Freak uses "Visit Timid Freak" → brand site) (+ optional `reel`: an Instagram reel link, shown as a "Watch the reel" button; Timid Freak has the brand's official reel).
+- `window.PROJECTS`: one object per work: `title, year (date), category, role, tools (shown as "Details"), credits (array, one line each), summary, cover, images, video, link` (+ optional `linkLabel`: the link button's text, default "View full project"; Timid Freak uses "Visit Timid Freak" → brand site, KANDI uses "Visit KANDI" → brand Instagram) (+ optional `reel`: an Instagram reel link, shown as a "Watch the reel" button; Timid Freak has the brand's official reel).
 - Entries with `cover: ""` are **sample placeholders** (drawn in code). Replace them with real work, one by one, in the same category. Remove leftovers when the owner runs out of real work.
 
 ## House rules (agreed with the owner)
