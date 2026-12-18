@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mika</title>
+<meta name="claude:search" content="A one-screen portfolio site with a giant serif wordmark on black and a long diagonal row of 3D hardcover books, one per project. Books rise in a springy wave under the cursor, and clicking a book opens a popup with the project's images, description and details. Like an interactive bookshelf or a WebGL portfolio landing page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Abhaya+Libre:wght@400;700&family=Libre+Caslon+Display&family=Libre+Caslon+Text:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--kr:"Pretendard Variable",Pretendard;--serif:"Libre Caslon Display",var(--kr),Georgia,serif;--sans:Inter,var(--kr),system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#000;color:#fff;overflow:hidden}
+body{font:400 16px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+
+<!-- =====================================================================
+     ✏️ 여기만 고치면 됩니다 (내용 설정)
+     - 글자는 큰따옴표 " " 안의 내용만 바꾸세요.
+     - 이미지는 index.html 옆에 works 폴더를 만들고 넣은 뒤 경로를 적으세요.
+       예) cover: "works/01-cover.jpg"
+     - 크레딧은 credits: ["Director: 이름", "Photographer: 이름"] 처럼 한 줄씩 적으세요.
+     - 영상 작업은 video: "유튜브 주소" 를 넣으면 팝업 첫 화면에서 재생됩니다.
+           images: ["works/01-a.jpg", "works/01-b.jpg"]
+     - cover가 비어 있으면 임시 표지가 자동으로 그려집니다.
+     - 표지는 세로 2:3 비율(예: 800×1200)이 가장 잘 맞습니다.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  name: "Mika",                            // 화면 가운데 큰 글자 (영문 권장)
+  wordmark: "by. mika",                    // 메인 화면 가운데 큰 글자
+  fullName: "Mika (Minhyoung Seo)",        // About 팝업 제목에만 쓰는 이름
+  logo: "Stylist & Creative Director",     // 왼쪽 위 로고 옆 글자
+  subtitle: "",                            // 로고 글자 아래 작은 글자 (비워 두면 안 보임)
+  email: "you@example.com",                // 연락처 이메일 (지금은 사이트에 안 보임)
+  instagram: "dat.sfunn",                  // About에 보이는 인스타그램 아이디 (@ 없이)
+  cv: "",                                  // CV 파일 경로나 링크. 예: "files/cv.pdf"
+  about: "I am a stylist and creative director who has been working in Seoul since 2024. I spent 2024 to 2026 with TAMF, and along the way have styled music videos, brand lookbooks and editorials. My work lives between the ’90s and Y2K, in moods of grunge, street, glam, indie sleaze and pop, but what I do best is building worlds: every project gets its own characters, story and logic, and every look has a reason to be there.",
+  location: "Seoul, South Korea",          // 모든 작업의 촬영 위치 (작업마다 다르면 그 작업에 location: "..." 을 적으세요)
+  showSummary: false,                      // 작업 팝업에 설명 문단을 보이려면 true
+  education: "Bachelor of Fashion (Fashion Business), Feb 2025",
+};
+
+window.PROJECTS = [
+  // category는 아래 셋 중 하나로 적으세요: "Film & Music Video", "Visual Archive", "Image & Styling"
+  // soon: true = 준비 중인 자리 (주황 표지, 맨 앞 책, 목록 맨 위). 실제 작업이 생기면 이 줄을 바꾸세요
+  { title: "Coming Soon", year: "", category: "Image & Styling", soon: true, cover: "", images: [], link: "", color: "#e8641c", accent: "#f6b98c", ink: "#fff6ec" },
+  { title: "dita ‘love so sweet’ MV", year: "Oct 2025", category: "Film & Music Video", role: "Stylist", tools: "Concept: Y2K indie sleaze + soft · Key materials: lace, fur",
+    credits: ["Production: TheBASE", "Executive Producer: Jihyung Kim", "Director & Executive Producer (MV): Alex Minivan", "Director & Producer: Michael W. Zhang", "Creative Director: Scila Sofia", "Associate Directors: Dongkyu Hwang, Chris Yoon", "Director of Photography: Bryan Tran", "Choreographer: Jihyo Park", "Hair & Make-up: Team by Bloom"],
+    summary: "A Y2K indie sleaze look softened into something tender. I built the styling around two materials, lace and fur, layering a ruffled cream cap, a brown faux-fur wrap, stacked pearls and a studded choker so the edge of the era stays while every texture reads soft.",
+    cover: "works/c-love-so-sweet.jpg",
+    images: ["works/love-so-sweet-2.jpg"],
+    video: "https://www.youtube.com/watch?v=cBFWPEh1hGQ",  // 유튜브·비메오 주소를 넣으면 팝업에서 재생됩니다
+    link: "", color: "", accent: "" },
+  { title: "KANDI 25 F/W", year: "Aug 2025", category: "Visual Archive", role: "Stylist (TAMF)", tools: "Concept: Indie sleaze · After-hours club · Retro glam",
+    credits: ["Photographer: Hamyung Kim", "Model: Suji Kim", "Agency: TAMF"],
+    summary: "A late-night bar story in amber light. A shaggy cream faux-fur coat over a black halter top, stacked gold chains with cross and medallion pendants, big hoops and sunglasses pushed into tousled short hair, finished with a metallic snakeskin bag beside a whisky bottle and a bowl of cherries.",
+    cover: "works/c-kandi.jpg",
+    images: ["works/kandi-1.jpg", "works/kandi-2.jpg", "works/kandi-3.jpg", "works/kandi-4.jpg", "works/kandi-5.jpg"],
+    link: "", color: "", accent: "" },
+  { title: "Yee Yeon Profile", year: "Dec 2025", category: "Image & Styling", role: "Stylist (TAMF)", tools: "Looks: Deconstructed western · White lace × black satin slip",
+    credits: ["Photographer: Hamyung Kim", "Hair & Make-up: Hayoon", "Talent: Yee Yeon", "Agency: TAMF", "Wardrobe: toomuchtax"],
+    summary: "Model profile shoot for TAMF talent Yee Yeon, styled with pieces sponsored by toomuchtax. One red western-embroidered zip-up hoodie worn three ways, twisted into a shrug, zipped up under the hood and pulled across the body, with tan suede gloves, a fleur-de-lis pendant, gold hoops, ribbed micro shorts and slouchy black knee boots. A second look goes soft: a sheer white floral-lace tank over a black satin mini with a lace hem, white openwork tights, white platform heels, a pearl choker and sculptural silver jewellery.",
+    cover: "works/c-yee-yeon.jpg",
+    images: ["works/yee-yeon-1.jpg", "works/yee-yeon-2.jpg", "works/yee-yeon-3.jpg", "works/yee-yeon-4.jpg", "works/yee-yeon-5.jpg", "works/yee-yeon-6.jpg", "works/yee-yeon-7.jpg", "works/yee-yeon-8.jpg", "works/yee-yeon-9.jpg"],
+    link: "https://www.tamfmgmt.com/yeeyeon", linkLabel: "TAMF profile", color: "", accent: "" },
+  { title: "Pagaehun (박태훈) ‘Hey Girl’ Album Cover", year: "Jun 2026", category: "Visual Archive", role: "Stylist", tools: "Concept: Y2K teen-magazine cover",
+    credits: ["Photography & Design: Chaerin Oh", "Make-up: ALUU", "Management: ATCM"],
+    summary: "Three album covers styled as Y2K teen-magazine issues: a black tank with chain and light textured denim, a ringer tee with layered chains and washed cargos, and a white tank with a beaded charm necklace.",
+    cover: "works/c-hey-girl-album.jpg",
+    images: ["works/hey-girl-album-1.jpg", "works/hey-girl-album-2.jpg", "works/hey-girl-album-3.jpg"],
+    link: "", color: "", accent: "" },
+  { title: "Pagaehun (박태훈) ‘Hey Girl’ MV", year: "Jul 2026", category: "Film & Music Video", role: "Co-Creative Director & Costume Designer", tools: "Concept: Y2K teen, street vibe · Reference: 2000s–2010s boy-band and teen-pop idols",
+    credits: ["Production: TheBASE | INO Media", "Directors: Dongkyu Hwang, Michael W Zhang", "Creative Direction with RHODY Kim, Scila Sofia", "Executive Producer & Screenwriting: RHODY Kim", "Producer: Alex Minivan", "Director of Photography: Bryan Tran", "Art Director: Sumin Moo", "Hair & Make-up: ALUU", "Management: ATCM"],
+    summary: "A Y2K teen look with a street edge, drawn from the boy-band and teen-pop idols of the 2000s and early 2010s. An oversized white shirt, a loosened striped school tie, baggy light-wash denim and retro sneakers keep it effortless against a red velvet stage tangled with rope.",
+    cover: "works/c-hey-girl.jpg",
+    images: ["works/hey-girl-1.jpg"],
+    video: "https://www.youtube.com/watch?v=cgdQRylvbuI",
+    link: "", color: "", accent: "" },
+  { title: "Ewoll Profile", year: "Dec 2025", category: "Image & Styling", role: "Stylist (TAMF)", tools: "Brief: Beyond her lovely, girly image · Y2K Americana × faux fur · Blokecore × ruffles",
+    credits: ["Photographer: Hamyung Kim", "Hair & Make-up: Hayoon", "Model: Ewoll", "Agency: TAMF"],
+    summary: "Model profile shoot for TAMF model Ewoll. The brief was to break away from her usual lovely, girly image and show an unexpected side. A vintage long-sleeve football jersey worn oversized over a white ruffled maxi skirt, finished with lace tights, a pearl necklace and worn-in grey high-top sneakers against a solid red backdrop. A second look turns to Y2K Americana: stars-and-stripes denim shorts and a white tank under a cropped black faux-fur jacket, with slouchy suede knee boots and oversized silver hoops.",
+    cover: "works/c-ewoll.jpg",
+    images: ["works/ewoll-4.jpg", "works/ewoll-5.jpg", "works/ewoll-7.jpg", "works/ewoll-6.jpg", "works/ewoll-1.jpg", "works/ewoll-2.jpg", "works/ewoll-3.jpg"],
+    link: "https://www.tamfmgmt.com/ewoll", linkLabel: "TAMF profile", color: "", accent: "" },
+  { title: "Timid Freak 25 S/S", year: "Dec 2024", category: "Visual Archive", role: "Stylist (TAMF)", tools: "Concept: Coquette meets downtown edge · Lace × patent leather",
+    credits: ["Photographer: Hamyung Kim", "Models: Masha Otchenasheva, Nada Kim, Arin Shin, Mariana", "Agency: TAMF"],
+    summary: "A soft-meets-sharp look for the 25 S/S season: a ruffled white lace blouse over a black satin bubble skirt, slouchy black leg warmers and burgundy patent slingbacks, tied together with a studded burgundy patent shoulder bag and tattoo-print sheer tights.",
+    cover: "works/c-timid-freak.jpg",
+    images: ["works/timid-freak-3.jpg", "works/timid-freak-1.jpg", "works/timid-freak-2.jpg", "works/timid-freak-4.jpg", "works/timid-freak-5.jpg"],
+    link: "https://timidfreak.com", linkLabel: "Visit Timid Freak", color: "", accent: "" },  // linkLabel = 링크 버튼 글자 (비우면 View full project)
+  { title: "dita ‘My Favorite View’ MV", year: "Aug 2026", category: "Film & Music Video", role: "Co-Creative Director & Styling Director", tools: "Concept: leaving a toxic relationship, finding herself again · Mood: bright pastels, romantic, European",
+    credits: ["Executive Producer & Co-Creative Director: Jihyung Kim", "Executive Producer: Aibanco", "Director: Michael W. Zhang", "Assistant Director: Hyungseop Kim", "Producers: Dongkyu Hwang, Alex Minivan", "Director of Photography: Bryan Tran", "Co-Creative Director: Yejin Kim"],
+    summary: "A girl stepping out of a toxic relationship and finding herself again, told through bright pastels and a romantic, European sensibility. Soft ivory, a pearl hair clip and delicate layered pearl necklaces against a pink room of florals and gilded frames keep the mood light, tender and self-possessed.",
+    cover: "works/c-my-favorite-view.jpg",
+    images: ["works/my-favorite-view-1.jpg"],
+    video: "https://www.youtube.com/watch?v=QKJqgSgI-7Y",
+    link: "", color: "", accent: "" },
+  { title: "Shana Personal Work", year: "Mar 2025", category: "Image & Styling", role: "Stylist (TAMF)", tools: "Concept: Eclecticism · Whimsical vintage · Playfulness · Retro French chic",
+    credits: ["Photographer: Hamyung Kim", "Make-up: Jeong Hyun Kwon", "Model: Shana", "Agency: TAMF"],
+    summary: "A personal shoot with model Shana in a sunlit living room. A multicolour striped knit set with a tie-front top, a sheer lace collar, pale blue opaque tights and black lace-up flats, played against a white sofa, plaid and sage cushions and an old red book. A second look moves to the bedroom: a white smocked cami and shorts edged in black lace with ribbon ties, under a sheer crinkled linen shirt. A third look: an off-shoulder teal fringed knit over polka-dot shorts, charcoal tights, pale green openwork socks, black lace-up flats and a white shoulder bag.",
+    cover: "works/c-shana.jpg",
+    images: ["works/shana-1.jpg", "works/shana-2.jpg", "works/shana-4.jpg", "works/shana-5.jpg", "works/shana-6.jpg", "works/shana-7.jpg", "works/shana-8.jpg", "works/shana-9.jpg", "works/shana-10.jpg"],
+    link: "", color: "", accent: "" },
+  { title: "dita ‘R.I.P’ Visualiser", year: "Apr 2026", category: "Visual Archive", role: "Styling Director", tools: "Concept: All black · Dark feminine · Dark romantic · A touch of balletcore",
+    credits: ["Production: TheBASE, enso agency", "Director: Dongkyu Hwang", "Creative Direction & A&R: Scila Sofia", "Creative Direction: Yejin Kim", "Song: Gigi Rich, LOUALLDAY, Jonathan Cunningham, 88rising"],
+    summary: "Styling direction for dita’s ‘R.I.P’ visualiser, given through the pre-production meetings. Built on the title: an all-black, dark feminine and dark romantic look with a touch of balletcore, a black mini dress with white socks and flats against faded floral wallpaper and wilting roses.",
+    cover: "works/c-rip-visualiser.jpg",
+    images: ["works/rip-visualiser-1.jpg"],
+    video: "https://www.youtube.com/watch?v=Cp3ejSQk7tg",
+    link: "", color: "", accent: "" },
+  { title: "dita ‘R.I.P’ Merch Lookbook & Fashion Film", year: "May 2026", category: "Film & Music Video", role: "Stylist", tools: "Concept: OG 90s–2000s street",
+    credits: ["Presented by TheBASE", "Director & DoP: Dongkyu Hwang", "Producers: Jihyung Kim, Dongkyu Hwang", "Photographer: Jaeho Park", "Talent: Dita Karang"],
+    summary: "Styling for dita’s ‘R.I.P’ merch lookbook and fashion film, rooted in OG 90s–2000s street style. The oversized merch tee is cropped and worn loose over low-slung washed cargos, finished with a cracked silver belt, big hoops, layered chains and silver cuffs, so the merch reads as part of a real look rather than a product shot.",
+    cover: "works/c-dita-rip.jpg",
+    images: ["works/dita-rip-1.jpg"],
+    video: "https://www.youtube.com/watch?v=uwsLEfoZGfI",
+    link: "", color: "", accent: "" },
+];
+</script>
+<!-- ===================================================================== -->
+
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+
+<style>
+.nav{position:fixed;z-index:5;left:23.3vw;right:23.4vw;top:4.6vh;height:4.4vh;display:flex;align-items:center;font:500 max(11px,.78vw)/1 var(--sans);opacity:0}
+.logo{display:flex;align-items:center;gap:.7vw}
+.lt b{display:block;font:400 max(15px,1.2vw)/1 var(--serif);white-space:nowrap}
+.lt small{display:block;font:400 max(8px,.6vw)/1.2 var(--sans);opacity:.7;margin-top:.25vw}
+.mid{display:flex;gap:2.3vw;margin-left:auto}
+.mid button,.right>button{opacity:.88;transition:opacity .2s;display:flex;align-items:center;gap:.3vw}
+.mid button:hover,.right>button:hover{opacity:1}
+.mid svg{width:.6vw;min-width:7px}
+.right{margin-left:4vw;display:flex;align-items:center;gap:2.4vw}
+.pill{background:#fff;color:#000;border-radius:.4vw;padding:.55vw 1vw;transition:transform .2s;display:inline-block}
+.pill:hover{transform:translateY(-1px)}
+@media (max-width:1300px) and (min-width:761px){.nav{left:5vw;right:5vw}}
+</style>
+<header class="nav" id="nav">
+  <a class="logo" href="#" id="home"><span class="lt"><b id="logo-name">Stylist &amp; Creative Director</b><small id="logo-sub"></small></span></a>
+  <nav class="mid">
+    <button data-open="index">Work <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1l4 4 4-4"/></svg></button>
+    <button data-open="about">About</button>
+  </nav>
+</header>
+
+<style>
+.word span{display:inline-block}
+/* 직함을 by. mika 글자 사이 위쪽 빈 공간(y. m 위)에 넣음 */
+.word .gap{position:relative;font-style:normal}
+/* by. 의 마침표를 네모로: 글자 자리는 그대로 두고 둥근 점만 숨긴 뒤, 같은 크기 네모를 그림 */
+.word .sq{position:relative;font-weight:inherit;-webkit-text-fill-color:transparent}
+.word .sq::after{content:"";position:absolute;left:.032em;top:.715em;width:.126em;height:.126em;background:currentColor}
+.word .tag{position:absolute;left:-.7em;top:1.35em;font:400 .14em/1 "Abhaya Libre",var(--serif);letter-spacing:.02em;white-space:nowrap}
+.logo{visibility:hidden}
+.word{position:fixed;z-index:1;left:0;right:0;margin:0;text-align:center;font:700 30vw/1 "Abhaya Libre",var(--serif);letter-spacing:-.01em;white-space:nowrap;opacity:0;pointer-events:none}
+.row{position:fixed;z-index:1;top:52vh;left:0;right:0;display:flex;justify-content:center;flex-wrap:wrap;gap:2.1vw;font:500 max(10px,.74vw)/1 var(--sans);opacity:0}
+.row button{opacity:.72;transition:opacity .2s}
+.row button:hover,.row button:focus-visible,.row button[aria-pressed=true]{opacity:1}
+.row button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+canvas#gl{position:fixed;inset:0;z-index:2;pointer-events:none;width:100%;height:100%}
+.tip{position:fixed;z-index:4;left:0;top:0;pointer-events:none;background:#fff;color:#000;font:500 12px/1.2 var(--sans);padding:7px 10px;border-radius:6px;opacity:0;transition:opacity .15s;white-space:nowrap}
+.tip span{opacity:.5;margin-left:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.sr:focus-within{position:fixed;z-index:6;left:16px;bottom:16px;width:auto;height:auto;clip:auto;background:#111;padding:8px;border-radius:8px}
+.sr button{display:block;padding:6px 8px;font-size:14px}
+@media (max-width:760px){
+  .nav{left:5vw;right:5vw;top:2.5vh;height:auto}
+  .mid{gap:20px}
+  .pill{border-radius:6px;padding:8px 12px}
+  .row{top:38vh;padding:0 8vw;gap:12px 18px;font-size:12px}
+}
+</style>
+<h1 class="word" id="word">Mika</h1>
+<div class="row" id="row"></div>
+<canvas id="gl"></canvas>
+<div class="tip" id="tip"></div>
+<div class="sr" id="list" aria-label="Projects"></div>
+
+<style>
+.modal{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:4vh 4vw}
+.modal[hidden]{display:none}
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.panel{position:relative;width:min(1180px,100%);max-height:92vh;overflow:auto;background:#0e0e0e;border:1px solid #222;border-radius:14px;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.08);font-size:22px;line-height:44px}
+.x:hover{background:rgba(255,255,255,.16)}
+.gal{position:relative;background:#050505;border-right:1px solid #1d1d1d}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;height:100%}
+.track::-webkit-scrollbar{display:none}
+/* 사진 칸 높이 = 팝업 높이: 사진이 스크롤 없이 잘리지 않고 한 번에 다 보임 */
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;place-items:center;height:calc(92vh - 2px)}
+.slide img{width:100%;height:100%;object-fit:contain;display:block}
+.slide{position:relative;overflow:hidden}
+.slide>img,.play img{position:absolute;inset:0}
+.play{position:relative;width:100%;height:100%;display:block}
+.play{background:#000}
+.play img{object-fit:contain}
+.play span{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;transition:transform .2s;box-shadow:0 4px 24px rgba(0,0,0,.25)}
+.play span svg{width:30px;height:30px;margin-left:4px;fill:#000}
+.play:hover span{transform:scale(1.06)}
+.slide iframe{width:100%;aspect-ratio:16/9;border:0;display:block}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.gnav{position:absolute;left:0;right:0;bottom:14px;display:flex;justify-content:center;align-items:center;gap:14px;font:500 13px var(--sans)}
+.gnav button{width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center}
+.gnav svg{width:18px;height:18px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gnav button:hover{background:rgba(0,0,0,.8)}
+.gnav span{background:rgba(0,0,0,.55);height:32px;padding:0 12px;border-radius:16px;display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.info{padding:56px 40px 32px;display:flex;flex-direction:column;gap:18px}
+.meta{margin:0;font:500 13px var(--sans);opacity:.6}
+.info h2{margin:0;font:400 clamp(34px,3.4vw,52px)/1.05 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.sum{margin:0;font-size:16px;line-height:1.6;opacity:.85;max-width:60ch}
+.info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14px;border-top:1px solid #222;padding-top:18px}
+.info dt{opacity:.5}
+.info dd{margin:0}
+.info .pill{align-self:flex-start;border-radius:8px;padding:12px 16px;font:500 14px var(--sans)}
+.pn{margin-top:auto;display:flex;justify-content:space-between;font:500 14px var(--sans);border-top:1px solid #222;padding-top:16px}
+.pn button{opacity:.7;min-height:44px}
+.pn button:hover{opacity:1}
+.panel.text{grid-template-columns:1fr;width:min(720px,100%)}
+.panel.text .gal{display:none}
+.idx{list-style:none;margin:0;padding:0;border-top:1px solid #222}
+.idx button{width:100%;display:grid;grid-template-columns:5.5em minmax(0,1fr) auto;gap:16px;align-items:baseline;text-align:left;padding:14px 4px;border-bottom:1px solid #222;transition:background .2s}
+.idx button:hover{background:#161616}
+.idx b{font:400 17px/1.3 var(--sans);letter-spacing:-.005em}
+.idx span{opacity:.55;font-size:13px}
+.copy{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:18px}
+.copy button{border:1px solid #333;border-radius:8px;padding:10px 14px;font-size:14px}
+@media (max-width:860px){
+  .modal{padding:0}
+  .panel{grid-template-columns:1fr;max-height:100vh;height:100%;border-radius:0;border:0}
+  .gal{border-right:0}
+  .slide{height:min(100vh,125vw);height:min(100svh,125vw)}
+  .info{padding:28px 22px 28px}
+}
+</style>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="m-title">
+  <div class="scrim" data-close></div>
+  <article class="panel" id="panel">
+    <button class="x" data-close aria-label="Close">×</button>
+    <div class="gal">
+      <div class="track" id="track"></div>
+      <div class="gnav"><button id="gp" aria-label="Previous image"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><span id="gc">1 / 3</span><button id="gn" aria-label="Next image"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+    </div>
+    <div class="info" id="info"></div>
+  </article>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+{
+const S = window.SITE, P = window.PROJECTS, N = 24; // N = 책 권수 (작업이 반복해서 채워짐)
+const GAP = .72;  // 책 사이 간격 (클수록 표지가 더 많이 보임)
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const coarse = matchMedia('(pointer: coarse)').matches;
+
+/* ---------- text from config ---------- */
+document.title = S.name;
+{ // 첫 글자 b / 가운데 "y. m" (직함이 들어가는 칸) / 나머지 "ika"
+  const w = S.wordmark || S.name, m = w.match(/^(\S)(.*?\s\S)(.*)$/), tag = `<em class="tag">${esc(S.logo || '')}</em>`;
+  $('word').innerHTML = m && S.logo ? `<span>${esc(m[1])}<i class="gap">${esc(m[2]).replace('.', '<b class="sq">.</b>')}${tag}</i>${esc(m[3])}</span>` : `<span>${esc(w)}</span>`; }
+$('logo-name').textContent = S.logo || S.name;
+$('logo-sub').textContent = S.subtitle || '';
+$('logo-sub').hidden = !S.subtitle;
+const cats = ["Film & Music Video", "Visual Archive", "Image & Styling"]; // 화면에 보이는 분야 순서
+$('row').innerHTML = ['All works', ...cats].map((c, i) => `<button data-cat="${i ? esc(c) : ''}">${esc(c)}</button>`).join('');
+// 작업 목록은 최신 날짜가 위로 ("Oct 2025" 같은 날짜를 읽어서 정렬)
+const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec';
+const when = p => { if (p.soon) return Infinity; const m = String(p.year || '').match(/([A-Za-z]{3})?\s*(\d{4})/); return m ? +m[2] * 12 + (m[1] ? MON.indexOf(m[1]) / 3 : 0) : 0; };
+const newest = (a, b) => when(b[0]) - when(a[0]);
+$('list').innerHTML = P.map((p, i) => [p, i]).sort(newest).map(([p, i]) => `<button data-p="${i}">${esc(p.title)}, ${esc(p.year)}</button>`).join('');
+
+/* ---------- wordmark size ---------- */
+function fitWord() {
+  const phone = innerWidth <= 760, el = $('word');
+  let fs = (phone ? Math.min(innerWidth * .36 * .7, innerHeight * .17) : Math.min(innerHeight * .46, innerWidth * .32) * .46); // .7 / .46 = 메인 글자 크기 비율 (휴대폰 / 컴퓨터)
+  el.style.fontSize = fs + 'px';
+  const w = el.firstChild.getBoundingClientRect().width, max = innerWidth * (phone ? .8 : .86);
+  if (w > max) { fs *= max / w; el.style.fontSize = fs + 'px'; }
+  const top = phone ? innerHeight * .14 : Math.max(innerHeight * .14, $('nav').getBoundingClientRect().bottom + 16);
+  el.style.top = top + 'px';
+  $('row').style.top = (top + fs * (phone ? 1.2 : 1.12)) + 'px'; // 카테고리 줄은 이름 바로 아래
+}
+fitWord();
+
+/* ---------- renderer & scene ---------- */
+const canvas = $('gl');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight, false);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+const scene = new THREE.Scene();
+const pm = new THREE.PMREMGenerator(renderer);
+const env = pm.fromScene(new RoomEnvironment(), .04).texture;
+scene.environment = env;
+const key = new THREE.DirectionalLight(0xfff3e4, 2.4); key.position.set(-4, 6, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0xbfd2ff, 1.1); rim.position.set(6, 3, -4); scene.add(rim);
+scene.add(new THREE.AmbientLight(0xffffff, .12));
+const camera = new THREE.PerspectiveCamera(19.5, innerWidth / innerHeight, .1, 100);
+camera.position.set(3.6, 2.15, 7.4);
+const look = new THREE.Vector3(-1.4, .05, -.6);
+const LOOK0 = look.clone(), CAM0 = camera.position.clone(); const UP = new THREE.Vector3(0, 1, 0);
+let dolly = 0, pan = [0, 0]; // dolly = 카메라를 뒤로 물리는 정도, pan = 화면 속 책 줄 위치 이동(px)
+function setCam() {
+  // 가로로 넓은 화면일수록 카메라를 옆으로 살짝 돌려 책 줄이 화면을 가로질러 보이게 함
+  const az = -.35 * Math.min(1.35, Math.max(0, (innerWidth / innerHeight - 1) / .67));
+  camera.position.copy(CAM0).sub(LOOK0).applyAxisAngle(UP, az).multiplyScalar(1 + dolly).add(look);
+  camera.aspect = innerWidth / innerHeight;
+  camera.fov = 40; // 시야각 (클수록 책 줄이 완만하고 넓게 보임)
+  camera.lookAt(look);
+  if (pan[0] || pan[1]) camera.setViewOffset(innerWidth, innerHeight, -pan[0], -pan[1], innerWidth, innerHeight); else camera.clearViewOffset();
+  camera.updateProjectionMatrix();
+}
+setCam();
+const ANISO = renderer.capabilities.getMaxAnisotropy();
+
+/* ---------- textures ---------- */
+function pageTex(vertical) {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d');
+  x.fillStyle = '#efe7d6'; x.fillRect(0, 0, 256, 256);
+  for (let k = 0; k < 256; k += 2) {
+    x.fillStyle = `rgba(110,80,45,${.05 + Math.random() * .12})`;
+    vertical ? x.fillRect(k, 0, 1, 256) : x.fillRect(0, k, 256, 1);
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; return t;
+}
+const edgeMat = new THREE.MeshStandardMaterial({ map: pageTex(true), roughness: .9, envMapIntensity: .55 });
+const topMat = new THREE.MeshStandardMaterial({ map: pageTex(false), roughness: .9, envMapIntensity: .55 });
+
+function wrap(x, text, maxW) {
+  const words = String(text).split(' '), lines = []; let line = '';
+  for (const w of words) { const t = line ? line + ' ' + w : w; if (x.measureText(t).width > maxW && line) { lines.push(line); line = w; } else line = t; }
+  if (line) lines.push(line); return lines;
+}
+// Placeholder artwork, used until a real image path is set
+function art(p, i, w, h, caption) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d'), m = Math.min(w, h);
+  const bg = p.color || '#333', ink = p.ink || '#f2ecde', ac = p.accent || ink;
+  x.fillStyle = bg; x.fillRect(0, 0, w, h);
+  x.fillStyle = ac; x.strokeStyle = ac;
+  const cx = w * .5, cy = h * (caption ? .5 : .58);
+  x.save(); x.beginPath(); x.rect(w * .1, h * (caption ? .14 : .3), w * .8, h * (caption ? .7 : .55)); x.clip();
+  if (!p.soon) switch (i % 6) {
+    case 0: x.beginPath(); x.arc(cx, cy, m * .28, 0, 7); x.fill(); break;
+    case 1: for (let k = 0; k < 11; k++) x.fillRect(w * .12 + k * w * .072, 0, w * .03, h); break;
+    case 2: for (let a = 0; a < 16; a++) for (let b = 0; b < 16; b++) { x.beginPath(); x.arc(w * .14 + a * w * .05, h * .14 + b * h * .05, m * .008 * (1 + (a * b + a) % 3), 0, 7); x.fill(); } break;
+    case 3: x.beginPath(); x.moveTo(cx - m * .28, h); x.lineTo(cx - m * .28, cy); x.arc(cx, cy, m * .28, Math.PI, 0); x.lineTo(cx + m * .28, h); x.fill(); break;
+    case 4: x.translate(cx, cy); x.rotate(-.5); for (let k = -8; k < 9; k++) x.fillRect(-m * 2, k * m * .1, m * 4, m * .04); break;
+    case 5: x.lineWidth = m * .016; for (let k = 1; k < 8; k++) { x.beginPath(); x.arc(cx, cy, k * m * .045, 0, 7); x.stroke(); } break;
+  }
+  x.restore();
+  x.fillStyle = ink; x.textBaseline = 'top';
+  if (caption) {
+    x.font = `500 ${m * .035}px Inter, sans-serif`; x.textAlign = 'center'; x.globalAlpha = .9;
+    x.fillText(caption, w / 2, h * .04);
+  } else {
+    // 실제 표지(_tools/poster.py)와 같은 글씨: 제목 Libre Caslon Text Bold 왼쪽 위, 아래에 역할 / 날짜
+    x.textBaseline = 'alphabetic';
+    x.font = `700 ${w * .0775}px "Libre Caslon Text", Georgia, serif`;
+    wrap(x, p.title, w * .88).forEach((l, k) => x.fillText(l, w * .06, h * .0933 + k * w * .0875));
+    x.font = `600 ${w * .035}px Inter, sans-serif`; x.fillStyle = '#fff';
+    x.fillText((p.role || '').split(/ and |,/)[0], w * .06, h * .958); x.textAlign = 'right'; x.fillText(p.year || '', w * .94, h * .958);
+  }
+  return c;
+}
+function canvasTex(c) { const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = ANISO; return t; }
+
+/* ---------- per-project materials ---------- */
+const mats = P.map((p, i) => {
+  const spine = new THREE.Color(p.color || '#444').multiplyScalar(.62);
+  return {
+    cover: new THREE.MeshPhysicalMaterial({ roughness: .42, clearcoat: .55, clearcoatRoughness: .35, color: p.color || '#444', envMapIntensity: .55 }),
+    spine: new THREE.MeshPhysicalMaterial({ color: spine, roughness: .55, clearcoat: .3, envMapIntensity: .55 }),
+    back: new THREE.MeshStandardMaterial({ color: spine.clone(), roughness: .6, envMapIntensity: .55 }),
+  };
+});
+// Images are read through fetch -> blob so WebGL can use them wherever the site is hosted
+function loadImg(src) {
+  const viaTag = (u, cors) => new Promise((res, rej) => { const im = new Image(); if (cors) im.crossOrigin = 'anonymous'; im.onload = () => res(im); im.onerror = rej; im.src = u; });
+  // cache: 'no-cache' = 표지를 새로 만들면 브라우저가 옛 표지 대신 바뀐 표지를 바로 불러옴
+  return fetch(src, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); })
+    .then(b => viaTag(URL.createObjectURL(b)))
+    .catch(() => viaTag(src, true));
+}
+function drawCovers() {
+  P.forEach((p, i) => {
+    const m = mats[i];
+    const setMap = c => { m.cover.map?.dispose(); m.cover.map = canvasTex(c); m.cover.color.set('#fff'); m.cover.needsUpdate = true; };
+    setMap(art(p, i, 512, 768));
+    if (!p.cover) return;
+    loadImg(p.cover).then(img => {
+      // center-crop to 2:3
+      const c = document.createElement('canvas'); c.width = 800; c.height = 1200;
+      const x = c.getContext('2d'), r = Math.max(800 / img.width, 1200 / img.height);
+      x.drawImage(img, (800 - img.width * r) / 2, (1200 - img.height * r) / 2, img.width * r, img.height * r);
+      setMap(c);
+      if (!p.color) try { // spine colour from the image's average
+        const s = document.createElement('canvas'); s.width = s.height = 1;
+        const sx = s.getContext('2d'); sx.drawImage(c, 0, 0, 1, 1);
+        const d = sx.getImageData(0, 0, 1, 1).data, col = new THREE.Color(`rgb(${d[0]},${d[1]},${d[2]})`).multiplyScalar(.62);
+        m.spine.color.copy(col); m.back.color.copy(col);
+      } catch (e) {}
+    }).catch(e => console.warn('Cover not loaded:', p.cover, e));
+  });
+}
+
+/* ---------- books ---------- */
+const BS = 1.3; // 책 크기 배율 (1 = 원래 크기)
+const geo = new THREE.BoxGeometry(BS, 1.5 * BS, .2 * BS);
+const books = [];
+for (let i = 0; i < N; i++) {
+  const pi = i % P.length, m = mats[pi];
+  const g = new THREE.Group();
+  g.position.set(1.55 - i * GAP, -1.12, .9 - i * GAP * .4); g.rotation.y = .32;
+  const mesh = new THREE.Mesh(geo, [edgeMat, m.spine, topMat, topMat, m.cover, m.back]);
+  mesh.position.y = -3; mesh.userData.book = i;
+  g.add(mesh); scene.add(g);
+  books.push({ i, pi, g, mesh, y: -3, vy: 0, z: 0, vz: 0 });
+}
+const meshes = books.map(b => b.mesh);
+
+/* ---------- fit the books on screen ----------
+   컴퓨터 화면: 맨 앞 책을 화면 오른쪽 아래 모서리에 맞추고,
+   책 줄이 카테고리 글자에 닿지 않는 한도에서 책을 최대한 크게 보여 줍니다.
+   휴대폰: 카테고리 글자에 닿지 않을 때까지 책 줄을 조금씩 내립니다. */
+const LOOK_Y = look.y, corner = new THREE.Vector3();
+const EDGE = 18;   // 맨 앞 책과 화면 가장자리 사이 여백 (px)
+function topY(g, lx, ly = .75) { corner.set(lx, ly, .1 * BS); g.localToWorld(corner); corner.project(camera); return [(corner.x + 1) / 2 * innerWidth, (1 - corner.y) / 2 * innerHeight]; }
+function clearRow() {
+  const desk = innerWidth > 760;
+  look.y = LOOK_Y; dolly = desk ? -.3 : 0; pan = [0, 0]; setCam();
+  const bs = [...$('row').children].map(b => b.getBoundingClientRect());
+  if (!bs.length) return;
+  const L = Math.min(...bs.map(r => r.left)) - 24, R = Math.max(...bs.map(r => r.right)) + 24, B = Math.max(...bs.map(r => r.bottom)) + 18;
+  scene.updateMatrixWorld();
+  for (let k = 0; k < 200; k++) {
+    camera.updateMatrixWorld();
+    let tx = 0, ty = 0;
+    if (desk) {
+      let mx = -1e9, my = -1e9;
+      for (const b of books.slice(0, 4)) for (const lx of [-.5, .5]) for (const ly of [-.75, .75]) {
+        const q = topY(b.g, lx * BS, ly * BS); mx = Math.max(mx, q[0]); my = Math.max(my, q[1]);
+      }
+      tx = innerWidth - EDGE - mx; ty = innerHeight - EDGE - my;
+    }
+    let hit = false;
+    for (const b of books) {
+      const a = topY(b.g, -.5 * BS, .75 * BS + .3), c = topY(b.g, .5 * BS, .75 * BS + .3); // +.3 = 물결로 살짝 올라온 높이까지 여유
+      if (Math.max(a[0], c[0]) + tx > L && Math.min(a[0], c[0]) + tx < R && Math.min(a[1], c[1]) + ty < B) { hit = true; break; }
+    }
+    if (!hit || dolly > 2) { pan = [tx, ty]; setCam(); break; }
+    if (desk) dolly += .02; else look.y += .02;
+    setCam();
+  }
+}
+clearRow();
+document.fonts && document.fonts.ready.then(clearRow);
+
+/* ---------- pointer ---------- */
+let px = innerWidth / 2, py = innerHeight / 2, inside = false, lastMove = -1e9, hoverCat = null, sel = -1, modalOpen = false;
+let pinCat = null, hoverBook = -1; // pinCat = 눌러서 고정한 카테고리
+addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; inside = true; lastMove = performance.now(); needHover = true; });
+document.addEventListener('pointerleave', () => { inside = false; hideTip(); });
+addEventListener('blur', () => { inside = false; hideTip(); });
+const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
+function pick(x, y) {
+  ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1);
+  ray.setFromCamera(ndc, camera);
+  const hit = ray.intersectObjects(meshes, false)[0];
+  return hit ? books[hit.object.userData.book] : null;
+}
+const tip = $('tip'); let needHover = false, hovered = null;
+function hideTip() { tip.style.opacity = 0; hovered = null; hoverBook = -1; document.body.style.cursor = ''; }
+function onUI(t) { return t.closest && t.closest('button,a,.modal,.sr'); }
+let down = null;
+addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: e.target }; });
+addEventListener('pointerup', e => {
+  if (!down || modalOpen || onUI(down.t)) return;
+  if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) return;
+  const b = pick(e.clientX, e.clientY);
+  if (b) openProject(b.pi, b.i);
+  else if (pinCat) setPin(null); // 빈 곳을 누르면 고정 풀기
+});
+
+/* ---------- category hover ---------- */
+const row = $('row');
+row.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b) hoverCat = b.dataset.cat || '*'; });
+row.addEventListener('pointerout', () => { hoverCat = null; });
+row.addEventListener('focusin', e => { hoverCat = e.target.dataset.cat || '*'; });
+row.addEventListener('focusout', () => { hoverCat = null; });
+/* 카테고리를 누르면 그 책들이 올라온 채로 고정됩니다. 같은 카테고리나 All works를 다시 누르면 풀립니다. */
+function setPin(c) {
+  pinCat = c || null;
+  for (const b of row.children) b.setAttribute('aria-pressed', String((b.dataset.cat || null) === pinCat));
+}
+setPin(null);
+row.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPin(b.dataset.cat && b.dataset.cat !== pinCat ? b.dataset.cat : null); });
+addEventListener('keydown', e => { if (e.key === 'Escape' && !modalOpen && pinCat) setPin(null); });
+
+/* ---------- loop ---------- */
+const K = 70, C = 12.5, v3 = new THREE.Vector3();
+const t0 = performance.now(); let last = t0;
+function screenOf(obj, y = .1) { v3.set(0, y, 0); obj.localToWorld(v3); v3.project(camera); return [(v3.x + 1) / 2 * innerWidth, (1 - v3.y) / 2 * innerHeight]; }
+function frame(now) {
+  const t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
+  let cx = px, cy = py, active = inside && document.hasFocus() && !modalOpen && !pinCat;
+  if (!modalOpen && !pinCat && (coarse || now - lastMove > 4000)) {
+    const u = (Math.sin(t * .45) + 1) / 2, a = screenOf(books[Math.min(N - 3, 20)].g, 0), b = screenOf(books[1].g, 0);
+    cx = a[0] + (b[0] - a[0]) * u; cy = a[1] + (b[1] - a[1]) * u; active = true;
+  }
+  const s = Math.max(innerWidth, innerHeight) * .085;
+  for (const b of books) {
+    const [sx, sy] = screenOf(b.mesh);
+    let lift = active ? .78 * Math.exp(-((sx - cx) ** 2 + ((sy - cy) * .55) ** 2) / (s * s)) : 0;
+    const hc = hoverCat || pinCat;
+    if (hc && !modalOpen && (hc === '*' || P[b.pi].category === hc)) lift = Math.max(lift, hc === '*' ? .25 : .6);
+    if (pinCat && !modalOpen && b.i === hoverBook && P[b.pi].category === pinCat) lift = .8;
+    if (modalOpen && b.i === sel) lift = .9;
+    const ty = t > .25 + (N - b.i) * .035 ? lift : -3, tz = t > .25 + (N - b.i) * .035 ? lift * .35 : 0;
+    const h = dt / 4;
+    for (let k = 0; k < 4; k++) {
+      b.vy += ((ty - b.y) * K - b.vy * C) * h; b.y += b.vy * h;
+      b.vz += ((tz - b.z) * K - b.vz * C) * h; b.z += b.vz * h;
+    }
+    b.mesh.position.y = b.y; b.mesh.position.z = b.z; b.mesh.rotation.x = -b.vy * .012;
+  }
+  if (needHover && !coarse && !modalOpen && t > 1.6) {
+    needHover = false;
+    const b = onUI(document.elementFromPoint(px, py) || document.body) ? null : pick(px, py);
+    if (b) {
+      hoverBook = b.i;
+      if (hovered !== b.pi) { tip.innerHTML = `${esc(P[b.pi].title)}<span>${esc(P[b.pi].year)}</span>`; hovered = b.pi; }
+      tip.style.opacity = 1; tip.style.transform = `translate(${px + 16}px,${py + 18}px)`; document.body.style.cursor = 'pointer';
+    } else hideTip();
+  }
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight, false); fitWord(); clearRow(); });
+
+/* ---------- modal ---------- */
+const modal = $('modal'), panel = $('panel'), track = $('track'), info = $('info');
+let cur = -1, opener = null;
+function show() {
+  if (!modalOpen) { opener = document.activeElement; modal.hidden = false; modalOpen = true; hideTip();
+    panel.animate([{ opacity: 0, transform: 'translateY(16px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,.8,.2,1)' });
+    modal.querySelector('.scrim').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }); }
+  panel.scrollTop = 0; modal.querySelector('.x').focus({ preventScroll: true });
+  fitTitle();
+}
+/* 팝업 제목은 최대 2줄: 넘치면 2줄에 들어갈 때까지 글자를 조금씩 줄입니다. */
+function fitTitle() {
+  const h = $('m-title'); if (!h) return;
+  h.style.fontSize = '';
+  let fs = parseFloat(getComputedStyle(h).fontSize);
+  while (fs > 18 && h.getBoundingClientRect().height > fs * 1.05 * 2 + 2) { fs -= 1; h.style.fontSize = fs + 'px'; }
+}
+document.fonts && document.fonts.ready.then(() => modalOpen && fitTitle());
+addEventListener('resize', () => modalOpen && fitTitle());
+function close() { if (!modalOpen) return; modal.hidden = true; modalOpen = false; sel = -1; cur = -1; opener?.focus?.({ preventScroll: true }); }
+modal.addEventListener('click', e => { if (e.target.closest('[data-close]')) close(); });
+
+// The Claude preview and files opened by double-click can't play embedded video,
+// so there the play button opens the video in a new tab instead.
+const canEmbed = /^https?:$/.test(location.protocol) && !/claude/i.test(location.hostname);
+function embedOf(u) {
+  if (!u) return '';
+  let m = String(u).match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/);
+  if (m) return `https://www.youtube-nocookie.com/embed/${m[1]}?autoplay=1&rel=0&playsinline=1`;
+  m = String(u).match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  if (m) return `https://player.vimeo.com/video/${m[1]}?autoplay=1`;
+  return '';
+}
+track.addEventListener('click', e => {
+  const b = e.target.closest('[data-embed]'); if (!b) return;
+  b.outerHTML = `<iframe src="${esc(b.dataset.embed)}" title="Video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
+});
+function openProject(pi, bookIndex) {
+  const p = P[pi]; cur = pi;
+  sel = bookIndex ?? books.find(b => b.pi === pi).i;
+  panel.classList.remove('text');
+  const imgs = p.images && p.images.length ? p.images : p.soon ? [art(p, pi, 1200, 1800).toDataURL('image/jpeg', .85)] : [1, 2, 3].map(k => art(p, pi + k, 1600, 1200, `Image ${k} of 3 · replace with your work`).toDataURL('image/jpeg', .85));
+  const vid = embedOf(p.video);
+  // 유튜브 영상이면 유튜브의 미리보기 이미지를 그대로 씁니다 (없으면 작업의 첫 사진).
+  const yt = (String(p.video || '').match(/(?:youtu\.be\/|[?&]v=|\/embed\/|\/shorts\/)([\w-]{11})/) || [])[1];
+  const thumb = yt ? `https://i.ytimg.com/vi/${yt}/maxresdefault.jpg` : imgs[0];
+  const fallback = yt ? ` onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${yt}/hqdefault.jpg'"` : '';
+  const poster = `<img src="${esc(thumb)}"${fallback} alt=""><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg></span>`;
+  track.innerHTML = (vid ? `<div class="slide vid">${canEmbed
+      ? `<button class="play" data-embed="${esc(vid)}" aria-label="Play video">${poster}</button>`
+      : `<a class="play" href="${esc(p.video)}" target="_blank" rel="noopener" aria-label="Watch on YouTube">${poster}</a>`}</div>` : '')
+    + imgs.slice(vid ? 1 : 0).map((src, k) => `<div class="slide"><img src="${esc(src)}" alt="${esc(p.title)}, image ${k + 1}" loading="lazy"></div>`).join('');
+  const total = track.children.length;
+  track.scrollLeft = 0; $('gc').textContent = `1 / ${total}`;
+  $('gp').parentElement.style.display = total > 1 ? '' : 'none';
+  info.innerHTML = `
+    <p class="meta">${p.soon ? 'In progress' : esc(p.year)} · ${esc(p.category)}</p>
+    <h2 id="m-title">${esc(p.title)}</h2>${p.soon ? '<p class="sum">New work is on the way.</p>' : ''}
+    ${S.showSummary && p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ''}
+    <dl>${p.role ? `<dt>Role</dt><dd>${esc(p.role)}</dd>` : ''}${!p.soon && (p.location || S.location) ? `<dt>Location</dt><dd>${esc(p.location || S.location)}</dd>` : ''}${p.tools ? `<dt>Details</dt><dd>${esc(p.tools)}</dd>` : ''}${p.credits ? `<dt>Credits</dt><dd>${[].concat(p.credits).map(esc).join('<br>')}</dd>` : ''}</dl>
+    <div class="acts">${p.video ? `<a class="pill" href="${esc(p.video)}" target="_blank" rel="noopener">Watch the film ↗</a>` : ''}${p.link ? `<a class="pill" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.linkLabel || 'View full project')} ↗</a>` : ''}</div>
+    <div class="pn"><button data-go="-1">← Previous</button><button data-go="1">Next →</button></div>`;
+  show();
+}
+function openIndex(cat) {
+  panel.classList.add('text'); cur = -1; sel = -1;
+  const list = P.map((p, i) => [p, i]).filter(([p]) => !cat || p.category === cat).sort(newest);
+  info.innerHTML = `<p class="meta">${cat ? esc(cat) : 'All works'} · ${list.length}</p><h2 id="m-title">Selected works</h2>
+    <ul class="idx">${list.map(([p, i]) => `<li><button data-p="${i}"><span>${esc(p.year)}</span><b>${esc(p.title)}</b><span>${esc(p.category)}</span></button></li>`).join('')}</ul>`;
+  show();
+}
+function openAbout() {
+  panel.classList.add('text'); cur = -1; sel = -1;
+  info.innerHTML = `<p class="meta">About</p><h2 id="m-title">${esc(S.fullName || S.name)}</h2><p class="sum">${esc(S.about)}</p>
+    <dl>${S.education ? `<dt>Education</dt><dd>${esc(S.education)}</dd>` : ''}${S.instagram ? `<dt>Instagram</dt><dd><a href="https://www.instagram.com/${esc(S.instagram)}/" target="_blank" rel="noopener">@${esc(S.instagram)}</a></dd>` : ''}</dl>
+    ${S.cv ? `<a class="pill" href="${esc(S.cv)}" target="_blank" rel="noopener">View CV ↗</a>` : ''}`;
+  show();
+}
+function openContact() {
+  panel.classList.add('text'); cur = -1; sel = -1;
+  info.innerHTML = `<p class="meta">Contact</p><h2 id="m-title">Get in touch</h2>
+    <div class="copy"><span>${esc(S.email)}</span><button id="cp">Copy email</button></div>
+    <a class="pill" href="mailto:${esc(S.email)}">Write an email</a>`;
+  show();
+}
+document.addEventListener('click', e => {
+  const o = e.target.closest('[data-open]');
+  if (o) { e.preventDefault(); ({ index: () => openIndex(''), about: openAbout, contact: openContact })[o.dataset.open]?.(); return; }
+  const pb = e.target.closest('[data-p]'); if (pb) { openProject(+pb.dataset.p); return; }
+  const g = e.target.closest('[data-go]'); if (g && cur >= 0) { openProject((cur + +g.dataset.go + P.length) % P.length); return; }
+  if (e.target.id === 'cp') { navigator.clipboard?.writeText(S.email).then(() => e.target.textContent = 'Copied', () => e.target.textContent = 'Copy failed'); }
+  if (e.target.closest('#home')) e.preventDefault();
+});
+const step = d => { const w = track.clientWidth; track.scrollTo({ left: Math.round(track.scrollLeft / w + d) * w, behavior: 'smooth' }); };
+$('gp').onclick = () => step(-1); $('gn').onclick = () => step(1);
+track.addEventListener('scroll', () => { $('gc').textContent = `${Math.round(track.scrollLeft / track.clientWidth) + 1} / ${track.children.length}`; });
+addEventListener('keydown', e => {
+  if (!modalOpen) return;
+  if (e.key === 'Escape') close();
+  if (cur >= 0 && e.key === 'ArrowRight') step(1);
+  if (cur >= 0 && e.key === 'ArrowLeft') step(-1);
+});
+
+/* ---------- intro ---------- */
+const ease = 'cubic-bezier(.2,.8,.2,1)';
+const fade = (el, from, delay) => el.animate([{ opacity: 0, transform: from }, { opacity: 1, transform: 'none' }], { duration: 900, delay, easing: ease, fill: 'both' });
+Promise.race([Promise.all([document.fonts.load('400 80px "Libre Caslon Display"'), document.fonts.load('700 80px "Abhaya Libre"'), document.fonts.load('400 20px "Abhaya Libre"'), document.fonts.load('700 40px "Libre Caslon Text"'), document.fonts.load('500 20px Inter'), document.fonts.load('600 20px Inter')]), new Promise(r => setTimeout(r, 1500))])
+  .then(() => { fitWord(); drawCovers(); });
+drawCovers();
+$('word').animate([{ opacity: 0, transform: 'translateY(4vh)', filter: 'blur(14px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 1400, delay: 150, easing: ease, fill: 'both' });
+fade($('nav'), 'translateY(-1.2vh)', 700);
+fade(row, 'translateY(1.2vh)', 850);
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
