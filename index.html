@@ -51,6 +51,7 @@ window.SITE = {
   location: "Seoul, South Korea",          // 모든 작업의 촬영 위치 (작업마다 다르면 그 작업에 location: "..." 을 적으세요)
   showSummary: false,                      // 작업 팝업에 설명 문단을 보이려면 true
   education: "Bachelor of Fashion (Fashion Business), Feb 2025",
+  certifications: ["Industrial Engineer Colorist, HRD Korea, 2024"], // 자격증: 한 줄에 하나씩
 };
 
 window.PROJECTS = [
@@ -697,7 +698,7 @@ function openIndex(cat) {
 function openAbout() {
   panel.classList.add('text'); cur = -1; sel = -1;
   info.innerHTML = `<p class="meta">Who is Mika…</p><h2 id="m-title" class="name">${esc(S.fullName || S.name)}</h2>${String(S.about).split(/\n\s*\n/).map(t => `<p class="sum">${esc(t)}</p>`).join('')}
-    <dl>${S.education ? `<dt>Education</dt><dd>${esc(S.education)}</dd>` : ''}${S.instagram ? `<dt>Instagram</dt><dd><a href="https://www.instagram.com/${esc(S.instagram)}/" target="_blank" rel="noopener">@${esc(S.instagram)}</a></dd>` : ''}</dl>
+    <dl>${S.education ? `<dt>Education</dt><dd>${esc(S.education)}</dd>` : ''}${(S.certifications || []).length ? `<dt>Certifications</dt><dd>${S.certifications.map(esc).join('<br>')}</dd>` : ''}${S.instagram ? `<dt>Instagram</dt><dd><a href="https://www.instagram.com/${esc(S.instagram)}/" target="_blank" rel="noopener">@${esc(S.instagram)}</a></dd>` : ''}</dl>
     ${S.cv ? `<a class="pill" href="${esc(S.cv)}" target="_blank" rel="noopener">View CV ↗</a>` : ''}`;
   show();
 }
