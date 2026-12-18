@@ -218,6 +218,7 @@ canvas#gl{position:fixed;inset:0;z-index:2;pointer-events:none;width:100%;height
 .info{padding:56px 40px 32px;display:flex;flex-direction:column;gap:18px}
 .meta{margin:0;font:500 13px var(--sans);opacity:.6}
 .info h2{margin:0;font:400 clamp(34px,3.4vw,52px)/1.05 var(--serif);letter-spacing:-.01em;text-wrap:balance}
+.info h2:not(.name){font:400 clamp(26px,2.3vw,36px)/1.05 var(--sans);letter-spacing:-.02em}  /* 작업 제목 = 본문과 같은 Inter, 보통 굵기 */
 .info h2.name{font-family:"Abhaya Libre",var(--serif);font-weight:700}  /* About 이름 = 메인 by. mika 와 같은 글꼴 */
 .sum{margin:0;font-size:16px;line-height:1.6;opacity:.85;max-width:60ch}
 .info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14px;border-top:1px solid #222;padding-top:18px}
