@@ -172,6 +172,7 @@ window.PROJECTS = [
 .row button:hover,.row button:focus-visible,.row button[aria-pressed=true]{opacity:1}
 .row button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 canvas#gl{position:fixed;inset:0;z-index:2;pointer-events:none;width:100%;height:100%}
+@media (max-width:760px){body{touch-action:pan-y pinch-zoom}}
 .tip{position:fixed;z-index:4;left:0;top:0;pointer-events:none;background:#fff;color:#000;font:500 12px/1.2 var(--sans);padding:7px 10px;border-radius:6px;opacity:0;transition:opacity .15s;white-space:nowrap}
 .tip span{opacity:.5;margin-left:6px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -322,12 +323,14 @@ camera.position.set(3.6, 2.15, 7.4);
 const look = new THREE.Vector3(-1.4, .05, -.6);
 const LOOK0 = look.clone(), CAM0 = camera.position.clone(); const UP = new THREE.Vector3(0, 1, 0);
 let dolly = 0, pan = [0, 0]; // dolly = 카메라를 뒤로 물리는 정도, pan = 화면 속 책 줄 위치 이동(px)
+// 휴대폰: 옆으로 밀면 책 줄이 흘러감 (off = 지나간 책 권수, 끝없이 이어짐)
+let off = 0;
 function setCam() {
   // 가로로 넓은 화면일수록 카메라를 옆으로 살짝 돌려 책 줄이 화면을 가로질러 보이게 함
   const az = -.35 * Math.min(1.35, Math.max(0, (innerWidth / innerHeight - 1) / .67));
   camera.position.copy(CAM0).sub(LOOK0).applyAxisAngle(UP, az).multiplyScalar(1 + dolly).add(look);
   camera.aspect = innerWidth / innerHeight;
-  camera.fov = 40; // 시야각 (클수록 책 줄이 완만하고 넓게 보임)
+  camera.fov = innerWidth > 760 ? 25 : 40; // 시야각 (클수록 책 줄이 완만하고 넓게 보임)
   camera.lookAt(look);
   if (pan[0] || pan[1]) camera.setViewOffset(innerWidth, innerHeight, -pan[0], -pan[1], innerWidth, innerHeight); else camera.clearViewOffset();
   camera.updateProjectionMatrix();
@@ -434,13 +437,17 @@ const books = [];
 for (let i = 0; i < N; i++) {
   const pi = FEAT[i % FEAT.length], m = mats[pi];
   const g = new THREE.Group();
-  g.position.set(1.55 - i * GAP, -1.12, .9 - i * GAP * .4); g.rotation.y = .32;
+  g.rotation.y = .32;
   const mesh = new THREE.Mesh(geo, [edgeMat, m.spine, topMat, topMat, m.cover, m.back]);
   mesh.position.y = -3; mesh.userData.book = i;
   g.add(mesh); scene.add(g);
   books.push({ i, pi, g, mesh, y: -3, vy: 0, z: 0, vz: 0 });
 }
 const meshes = books.map(b => b.mesh);
+const slot = (g, p) => g.position.set(1.55 - p * GAP, -1.12, .9 - p * GAP * .4); // 줄에서 p번째 자리
+function placeBooks() { for (const b of books) slot(b.g, ((b.i - off + 1) % N + N) % N - 1); }
+placeBooks();
+const near = new THREE.Object3D(), far = new THREE.Object3D(); slot(near, 1); scene.add(near, far); // 물결이 오가는 기준점
 
 /* ---------- fit the books on screen ----------
    컴퓨터 화면: 맨 앞 책을 화면 오른쪽 아래 모서리에 맞추고,
@@ -448,10 +455,13 @@ const meshes = books.map(b => b.mesh);
    휴대폰: 카테고리 글자에 닿지 않을 때까지 책 줄을 조금씩 내립니다. */
 const LOOK_Y = look.y, corner = new THREE.Vector3();
 const EDGE = 18;   // 맨 앞 책과 화면 가장자리 사이 여백 (px)
+const DESK_DOLLY = -.42; // 컴퓨터 화면 시작 거리 (작을수록 카메라가 가까워 책이 커짐)
+let NV = N;        // 화면에 보이는 책 권수 (컴퓨터: 화면 왼쪽 끝에서 줄이 끝나도록 자동 계산)
 function topY(g, lx, ly = .75) { corner.set(lx, ly, .1 * BS); g.localToWorld(corner); corner.project(camera); return [(corner.x + 1) / 2 * innerWidth, (1 - corner.y) / 2 * innerHeight]; }
-function clearRow() {
+function clearRow() { const o = off; off = 0; placeBooks(); fitRow(); off = o; placeBooks(); slot(far, Math.max(2, Math.min(NV - 1, 20))); }
+function fitRow() {
   const desk = innerWidth > 760;
-  look.y = LOOK_Y; dolly = desk ? -.3 : 0; pan = [0, 0]; setCam();
+  look.y = LOOK_Y; dolly = desk ? DESK_DOLLY : 0; pan = [0, 0]; setCam();
   const bs = [...$('row').children].map(b => b.getBoundingClientRect());
   if (!bs.length) return;
   const L = Math.min(...bs.map(r => r.left)) - 24, R = Math.max(...bs.map(r => r.right)) + 24, B = Math.max(...bs.map(r => r.bottom)) + 18;
@@ -466,12 +476,19 @@ function clearRow() {
       }
       tx = innerWidth - EDGE - mx; ty = innerHeight - EDGE - my;
     }
+    // 컴퓨터: 왼쪽 끝에서 잘리는 책부터는 숨김 → 줄이 화면 왼쪽 끝에서 깔끔하게 끝남
+    NV = N;
+    if (desk) for (const b of books) {
+      const a = topY(b.g, -.5 * BS, .75 * BS), c = topY(b.g, .5 * BS, -.75 * BS);
+      if (Math.min(a[0], c[0]) + tx < EDGE) { NV = Math.max(4, b.i); break; }
+    }
     let hit = false;
-    for (const b of books) {
-      const a = topY(b.g, -.5 * BS, .75 * BS + .3), c = topY(b.g, .5 * BS, .75 * BS + .3); // +.3 = 물결로 살짝 올라온 높이까지 여유
+    for (const b of books.slice(0, NV)) {
+      const LIFT = desk ? .1 : .3; // 물결로 올라온 높이까지 여유
+      const a = topY(b.g, -.5 * BS, .75 * BS + LIFT), c = topY(b.g, .5 * BS, .75 * BS + LIFT); // +.3 = 물결로 살짝 올라온 높이까지 여유
       if (Math.max(a[0], c[0]) + tx > L && Math.min(a[0], c[0]) + tx < R && Math.min(a[1], c[1]) + ty < B) { hit = true; break; }
     }
-    if (!hit || dolly > 2) { pan = [tx, ty]; setCam(); break; }
+    if (!hit || dolly > 2) { pan = [tx, ty]; setCam(); books.forEach(b => b.mesh.visible = b.i < NV); break; }
     if (desk) dolly += .02; else look.y += .02;
     setCam();
   }
@@ -489,14 +506,28 @@ const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 function pick(x, y) {
   ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1);
   ray.setFromCamera(ndc, camera);
-  const hit = ray.intersectObjects(meshes, false)[0];
+  const hit = ray.intersectObjects(meshes, false).find(h => h.object.visible);
   return hit ? books[hit.object.userData.book] : null;
 }
 const tip = $('tip'); let needHover = false, hovered = null;
 function hideTip() { tip.style.opacity = 0; hovered = null; hoverBook = -1; document.body.classList.remove('hand'); }
 function onUI(t) { return t.closest && t.closest('button,a,.modal,.sr'); }
 let down = null;
-addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, t: e.target }; });
+/* ---------- 휴대폰: 책 줄을 옆으로 밀어 넘겨 보기 ---------- */
+const phone = () => innerWidth <= 760;
+let drag = null, offV = 0;
+addEventListener('pointerdown', e => {
+  down = { x: e.clientX, y: e.clientY, t: e.target };
+  if (phone() && !modalOpen && !onUI(e.target)) { drag = { x: e.clientX, off0: off, lx: e.clientX, lt: performance.now(), v: 0 }; offV = 0; }
+});
+addEventListener('pointermove', e => {
+  if (!drag) return;
+  const pxb = innerWidth * .28, now = performance.now();
+  off = drag.off0 + (e.clientX - drag.x) / pxb; placeBooks();
+  const dt = Math.max(1, now - drag.lt); drag.v = .8 * ((e.clientX - drag.lx) / pxb / dt * 1000) + .2 * drag.v; drag.lx = e.clientX; drag.lt = now;
+});
+const endDrag = () => { if (drag) { offV = Math.max(-6, Math.min(6, drag.v)); if (performance.now() - drag.lt > 80) offV = 0; drag = null; } };
+addEventListener('pointerup', endDrag); addEventListener('pointercancel', endDrag);
 addEventListener('pointerup', e => {
   if (!down || modalOpen || onUI(down.t)) return;
   if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 8) return;
@@ -526,9 +557,12 @@ const t0 = performance.now(); let last = t0;
 function screenOf(obj, y = .1) { v3.set(0, y, 0); obj.localToWorld(v3); v3.project(camera); return [(v3.x + 1) / 2 * innerWidth, (1 - v3.y) / 2 * innerHeight]; }
 function frame(now) {
   const t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (!drag && offV) { // 손을 뗀 뒤 관성으로 조금 더 흘러가다 멈춤
+    off += offV * dt; offV *= Math.exp(-3.2 * dt); if (Math.abs(offV) < .02) offV = 0; placeBooks();
+  }
   let cx = px, cy = py, active = inside && document.hasFocus() && !modalOpen && !pinCat;
   if (!modalOpen && !pinCat && (coarse || now - lastMove > 4000)) {
-    const u = (Math.sin(t * .45) + 1) / 2, a = screenOf(books[Math.min(N - 3, 20)].g, 0), b = screenOf(books[1].g, 0);
+    const u = (Math.sin(t * .45) + 1) / 2, a = screenOf(far, 0), b = screenOf(near, 0);
     cx = a[0] + (b[0] - a[0]) * u; cy = a[1] + (b[1] - a[1]) * u; active = true;
   }
   const s = Math.max(innerWidth, innerHeight) * .085;
@@ -560,7 +594,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight, false); fitWord(); clearRow(); });
+addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight, false); fitWord(); if (!phone()) { off = 0; offV = 0; } clearRow(); });
 
 /* ---------- modal ---------- */
 const modal = $('modal'), panel = $('panel'), track = $('track'), info = $('info');
