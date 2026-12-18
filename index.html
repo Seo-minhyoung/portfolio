@@ -175,6 +175,11 @@ window.PROJECTS = [
 .row button:hover,.row button:focus-visible,.row button[aria-pressed=true]{opacity:1}
 .row button[aria-pressed=true]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
 canvas#gl{position:fixed;inset:0;z-index:2;pointer-events:none;width:100%;height:100%}
+/* 저작권 표시: 왼쪽 아래 구석에 작고 흐리게 */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.legal{position:fixed;z-index:3;left:18px;bottom:14px;margin:0;font:400 9px/1.4 var(--sans);color:#fff;opacity:.35;white-space:nowrap;pointer-events:none}
+.legal br{display:none}
+@media (max-width:760px){.legal{left:0;right:0;bottom:calc(8px + env(safe-area-inset-bottom));text-align:center;font-size:8px}.legal br{display:inline}}
 @media (max-width:760px){body{touch-action:pan-y pinch-zoom}}
 .tip{position:fixed;z-index:4;left:0;top:0;pointer-events:none;background:#fff;color:#000;font:500 12px/1.2 var(--sans);padding:7px 10px;border-radius:6px;opacity:0;transition:opacity .15s;white-space:nowrap}
 .tip span{opacity:.5;margin-left:6px}
@@ -191,6 +196,7 @@ canvas#gl{position:fixed;inset:0;z-index:2;pointer-events:none;width:100%;height
 <h1 class="word" id="word">Mika</h1>
 <div class="row" id="row"></div>
 <canvas id="gl"></canvas>
+<footer class="legal">© 2026 Mika. All rights reserved. <br>Images © their respective photographers, used with permission.</footer>
 <div class="tip" id="tip"></div>
 <div class="sr" id="list" aria-label="Projects"></div>
 
