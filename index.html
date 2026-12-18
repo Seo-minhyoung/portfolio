@@ -503,6 +503,17 @@ function fitRow() {
     if (desk) dolly += .02; else look.y += .02;
     setCam();
   }
+  // 컴퓨터: 책이 올라와도 카테고리 글자를 가리지 않도록 책마다 올라갈 수 있는 최대 높이(cap)를 계산
+  camera.updateMatrixWorld();
+  for (const b of books) {
+    b.cap = 9;
+    if (!desk) continue;
+    const top = up => { const a = topY(b.g, -.5 * BS, .75 * BS + up), c = topY(b.g, .5 * BS, .75 * BS + up);
+      return Math.max(a[0], c[0]) > L && Math.min(a[0], c[0]) < R ? Math.min(a[1], c[1]) : 1e9; };
+    if (top(1) >= B) continue;
+    let lo = 0, hi = 1; for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; if (top(m) < B) hi = m; else lo = m; }
+    b.cap = lo / 1.12; // 튀어 오르는 반동까지 여유
+  }
 }
 clearRow();
 document.fonts && document.fonts.ready.then(clearRow);
@@ -586,7 +597,7 @@ function frame(now) {
     const hc = hoverCat || pinCat;
     if (hc && !modalOpen && (hc === '*' || P[b.pi].category === hc)) lift = Math.max(lift, hc === '*' ? .25 : .6);
     if (pinCat && !modalOpen && b.i === hoverBook && P[b.pi].category === pinCat) lift = .8;
-    if (modalOpen && b.i === sel) lift = .9;
+    if (modalOpen && b.i === sel) lift = .9; else lift = Math.min(lift, b.cap ?? 9);
     const ty = t > .25 + (N - b.i) * .035 ? lift : -3, tz = t > .25 + (N - b.i) * .035 ? lift * .35 : 0;
     const h = dt / 4;
     for (let k = 0; k < 4; k++) {
