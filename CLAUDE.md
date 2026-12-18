@@ -8,7 +8,7 @@ The owner is not a coder: explain things simply, in Korean, and make the changes
 - Books rise in a springy wave under the cursor. Clicking a book opens a popup: gallery (or a YouTube play button first, for videos) on the left; date · category, title, Role, Details, Credits, "Watch the film" on the right.
 - Nav: Work (list of all projects), About. Contact / Email / View CV were removed at the owner's request.
 - Category row under the wordmark: All works, Film & Music Video, Visual Archive, Image & Styling. Hovering one lifts its books; clicking pins that category's books raised (cursor wave off) so they are easy to click; click it again, All works, empty space or Esc to unpin.
-- Projects repeat around the 24 books in list order (each work about twice).
+- **Books = featured works only; Work list = full archive.** A project with `featured: false` stays in the Work list (and Previous/Next, newest first) but gets no book. Books repeat the featured works in PROJECTS order around the 24 books. The owner changes the featured set from time to time.
 
 ## Where content lives
 Everything editable is in the `<script>` near the top of `index.html`:

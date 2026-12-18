@@ -279,6 +279,9 @@ $('row').innerHTML = ['All works', ...cats].map((c, i) => `<button data-cat="${i
 const MON = 'JanFebMarAprMayJunJulAugSepOctNovDec';
 const when = p => { if (p.soon) return Infinity; const m = String(p.year || '').match(/([A-Za-z]{3})?\s*(\d{4})/); return m ? +m[2] * 12 + (m[1] ? MON.indexOf(m[1]) / 3 : 0) : 0; };
 const newest = (a, b) => when(b[0]) - when(a[0]);
+// 메인 책 = featured: false 가 아닌 작업만 (대표작). Work 목록과 팝업 넘기기 = 모든 작업 (최신순)
+const FEAT = (f => f.length ? f : P.map((p, i) => i))(P.map((p, i) => i).filter(i => P[i].featured !== false));
+const ORDER = P.map((p, i) => [p, i]).sort(newest).map(([, i]) => i);
 $('list').innerHTML = P.map((p, i) => [p, i]).sort(newest).map(([p, i]) => `<button data-p="${i}">${esc(p.title)}, ${esc(p.year)}</button>`).join('');
 
 /* ---------- wordmark size ---------- */
@@ -424,7 +427,7 @@ const BS = 1.3; // 책 크기 배율 (1 = 원래 크기)
 const geo = new THREE.BoxGeometry(BS, 1.5 * BS, .2 * BS);
 const books = [];
 for (let i = 0; i < N; i++) {
-  const pi = i % P.length, m = mats[pi];
+  const pi = FEAT[i % FEAT.length], m = mats[pi];
   const g = new THREE.Group();
   g.position.set(1.55 - i * GAP, -1.12, .9 - i * GAP * .4); g.rotation.y = .32;
   const mesh = new THREE.Mesh(geo, [edgeMat, m.spine, topMat, topMat, m.cover, m.back]);
@@ -593,7 +596,7 @@ track.addEventListener('click', e => {
 });
 function openProject(pi, bookIndex) {
   const p = P[pi]; cur = pi;
-  sel = bookIndex ?? books.find(b => b.pi === pi).i;
+  sel = bookIndex ?? (books.find(b => b.pi === pi)?.i ?? -1);
   panel.classList.remove('text');
   const imgs = p.images && p.images.length ? p.images : p.soon ? [art(p, pi, 1200, 1800).toDataURL('image/jpeg', .85)] : [1, 2, 3].map(k => art(p, pi + k, 1600, 1200, `Image ${k} of 3 · replace with your work`).toDataURL('image/jpeg', .85));
   const vid = embedOf(p.video);
@@ -643,7 +646,7 @@ document.addEventListener('click', e => {
   const o = e.target.closest('[data-open]');
   if (o) { e.preventDefault(); ({ index: () => openIndex(''), about: openAbout, contact: openContact })[o.dataset.open]?.(); return; }
   const pb = e.target.closest('[data-p]'); if (pb) { openProject(+pb.dataset.p); return; }
-  const g = e.target.closest('[data-go]'); if (g && cur >= 0) { openProject((cur + +g.dataset.go + P.length) % P.length); return; }
+  const g = e.target.closest('[data-go]'); if (g && cur >= 0) { openProject(ORDER[(ORDER.indexOf(cur) + +g.dataset.go + P.length) % P.length]); return; }
   if (e.target.id === 'cp') { navigator.clipboard?.writeText(S.email).then(() => e.target.textContent = 'Copied', () => e.target.textContent = 'Copy failed'); }
   if (e.target.closest('#home')) e.preventDefault();
 });
