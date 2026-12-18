@@ -39,7 +39,7 @@ Popup images go in `works/` as JPEGs about 1600–1920px wide.
 
 ## Layout
 - The job title `SITE.logo` ("Stylist & Creative Director", Abhaya Libre regular, .14em) sits inside the wordmark, in the empty band above "y. m" (`.word .gap` / `.tag`); the nav logo is hidden. The period in "by." is drawn as a square (`.word .sq`, same size and place as the round dot).
-- Desktop: each book gets a `cap` (computed in `fitRow()`) so the wave, hover or pinned lift never rises into the category row; books outside the row's width rise fully.
+- Desktop: each book gets a `cap` (computed in `fitRow()`) so the wave, hover or pinned lift never rises into the category row; books outside the row's width rise fully. The whole row is also lowered by `DESK_DROP` = .1 of the window height (book size unchanged) so books under the categories can still rise high (owner chose this over hiding or overlapping the categories).
 - Wordmark is smaller on desktop and sits under the nav; the category row follows right below it.
 - Camera fov is 25 on desktop (>760px, flatter row so books can be bigger) and 40 on phones; on wide windows it turns sideways (`az`) so the row crosses the whole screen.
 - `clearRow()` runs on load and resize. Desktop (>760px): pins the front book to the bottom-right corner (`EDGE` px margin, via `setViewOffset` pan) and backs the camera off (`dolly`) only as far as needed to keep the books clear of the category row. Phone: lowers the row until it clears the categories. Desktop starts from `DESK_DOLLY` = -.42 (bigger books, owner's request) and the row keeps trailing off past the left edge (owner tried ending it at the edge and preferred the long row).

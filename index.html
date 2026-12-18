@@ -467,6 +467,7 @@ const near = new THREE.Object3D(), far = new THREE.Object3D(); slot(near, 1); sc
 const LOOK_Y = look.y, corner = new THREE.Vector3();
 const EDGE = 18;   // 맨 앞 책과 화면 가장자리 사이 여백 (px)
 const DESK_DOLLY = -.42; // 컴퓨터 화면 시작 거리 (작을수록 카메라가 가까워 책이 커짐)
+const DESK_DROP = .1; // 컴퓨터: 책 줄을 화면 높이의 10%만큼 내려 책이 카테고리에 닿지 않고 높이 떠오르게
 let NV = N;        // 화면에 보이는 책 권수 (컴퓨터: 화면 왼쪽 끝에서 줄이 끝나도록 자동 계산)
 function topY(g, lx, ly = .75) { corner.set(lx, ly, .1 * BS); g.localToWorld(corner); corner.project(camera); return [(corner.x + 1) / 2 * innerWidth, (1 - corner.y) / 2 * innerHeight]; }
 function clearRow() { const o = off; off = 0; placeBooks(); fitRow(); off = o; placeBooks(); slot(far, Math.max(2, Math.min(NV - 1, 20))); }
@@ -503,6 +504,7 @@ function fitRow() {
     if (desk) dolly += .02; else look.y += .02;
     setCam();
   }
+  if (desk) { pan[1] += innerHeight * DESK_DROP; setCam(); } // 책 크기는 그대로, 줄만 살짝 내려 떠오를 공간 확보
   // 컴퓨터: 책이 올라와도 카테고리 글자를 가리지 않도록 책마다 올라갈 수 있는 최대 높이(cap)를 계산
   camera.updateMatrixWorld();
   for (const b of books) {
