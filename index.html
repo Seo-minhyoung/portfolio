@@ -271,7 +271,8 @@ body.flat .legal{position:static;display:block;padding:0 6vw 28px}
 .info dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:14px;border-top:1px solid #222;padding-top:18px}
 .info dt{opacity:.5}
 .info dd{margin:0}
-.info .pill{align-self:flex-start;border-radius:8px;padding:12px 16px;font:500 14px var(--sans)}
+.info .pill{align-self:flex-start;border-radius:8px;padding:12px 16px;font:500 14px var(--sans);background:rgba(255,255,255,.14);color:#fff;transition:background .2s,transform .2s} /* 팝업 버튼: 반투명 흰 네모 + 흰 글씨 */
+.info .pill:hover{background:rgba(255,255,255,.24)}
 .pn{margin-top:auto;display:flex;justify-content:space-between;font:500 14px var(--sans);border-top:1px solid #222;padding-top:16px}
 .pn button{opacity:.7;min-height:44px}
 .pn button:hover{opacity:1}
