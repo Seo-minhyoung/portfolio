@@ -719,8 +719,11 @@ document.addEventListener('click', e => {
 });
 const step = d => { // 마지막 장에서 다음 → 첫 장, 첫 장에서 이전 → 마지막 장
   const w = track.clientWidth, n = track.children.length;
-  const k = ((Math.round(track.scrollLeft / w) + d) % n + n) % n;
-  track.scrollTo({ left: k * w, behavior: 'smooth' });
+  const cur = Math.round(track.scrollLeft / w), k = ((cur + d) % n + n) % n;
+  if (Math.abs(k - cur) === 1 || n < 3) { track.scrollTo({ left: k * w, behavior: 'smooth' }); return; }
+  // 끝에서 처음으로 넘어갈 때: 사진들을 거꾸로 훑지 않고 살짝 흐려졌다가 바로 1번으로
+  track.style.transition = 'opacity .15s'; track.style.opacity = 0;
+  setTimeout(() => { track.scrollTo({ left: k * w, behavior: 'instant' }); track.style.opacity = 1; }, 150);
 };
 $('gp').onclick = () => step(-1); $('gn').onclick = () => step(1);
 track.addEventListener('scroll', () => { $('gc').textContent = `${Math.round(track.scrollLeft / track.clientWidth) + 1} / ${track.children.length}`; });

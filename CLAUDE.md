@@ -24,7 +24,7 @@ Everything editable is in the `<script>` near the top of `index.html`:
 - **Credits**: keep production company, director(s), co-creatives, producer(s), DoP / photographer, art director, hair & make-up, talent/model, agency, management. Drop crew assistants, technicians, label staff. Merge one person's roles into one line. Talent label follows the person: `Model:` for models (Ewoll), `Talent:` for people who also act (Yee Yeon). Never put the owner's Korean name (Hangul) on the site; the romanised full name appears only as the About title (`SITE.fullName` = `Mika (Minhyoung Seo)`, the owner's request), nowhere else.
 - **Fonts**: Abhaya Libre Bold (wordmark "by. mika" and the About name title), Inter regular for popup work titles (owner preferred plain over serif), Libre Caslon Display (other headings), Inter (UI), Pretendard for any Korean text.
 - Video popups: the first slide shows the YouTube thumbnail (`maxresdefault`, falls back to `hqdefault`) with a play button; the project's first image is NOT shown for video projects (it is only the old poster), later images follow as extra slides.
-- Popup gallery loops: Next on the last image goes back to the first, Previous on the first goes to the last (`step()`, owner's request).
+- Popup gallery loops: Next on the last image goes back to the first, Previous on the first goes to the last (`step()`, owner's request). The wrap jumps straight there with a quick fade instead of scrolling back through every image (owner did not want the rewind).
 - Popup titles are auto-shrunk to fit at most 2 lines (`fitTitle()`).
 - Video embeds only play on a real hosted site; in a preview or a file opened by double-click the play button opens YouTube in a new tab instead (by design).
 
