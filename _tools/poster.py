@@ -8,11 +8,9 @@ CREAM = (248, 242, 230)
 W, H = 800, 1200
 
 
-def title_font(size=60):
-    # 사이트 카테고리 글씨와 같은 Inter (조금 굵게, 600)
-    f = ImageFont.truetype(FONTS + '/Inter.ttf', size)
-    f.set_variation_by_axes([32, 600])
-    return f
+def title_font(size=74):
+    # 사이트 이름 "by. mika"와 같은 Abhaya Libre Bold
+    return ImageFont.truetype(FONTS + '/AbhayaLibre-Bold.ttf', size)
 
 
 def sans_font(size=28):
