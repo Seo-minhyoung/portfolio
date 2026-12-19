@@ -187,6 +187,36 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .sr:focus-within{position:fixed;z-index:6;left:16px;bottom:16px;width:auto;height:auto;clip:auto;background:#111;padding:8px;border-radius:8px}
 .sr button{display:block;padding:6px 8px;font-size:14px}
+/* 3D(WebGL)를 쓸 수 없는 브라우저: 책 대신 표지를 일반 격자로 보여 줌 (팝업·메뉴·소개는 그대로) */
+.shelf{display:none}
+html.nogl,html.nogl body{overflow-y:auto;height:auto}
+body.nogl #gl{display:none}
+body.nogl .word,body.nogl .row,body.nogl .nav{position:absolute}
+body.nogl .shelf{display:grid;position:relative;z-index:2;grid-template-columns:repeat(auto-fill,minmax(min(190px,40vw),1fr));gap:28px 22px;padding:0 6vw 96px;list-style:none;margin:0}
+.shelf button{display:block;width:100%;text-align:left;transition:transform .35s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.shelf img{display:block;width:100%;aspect-ratio:2/3;object-fit:cover;border-radius:3px;box-shadow:0 14px 34px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.06);background:#151515}
+.shelf button:hover,.shelf button:focus-visible{transform:translateY(-10px)}
+.shelf.filter button:not(.on){opacity:.22}
+.shelf.filter button.on{transform:translateY(-10px)}
+body.nogl .legal{position:static;display:block;padding:0 6vw 28px}
+/* 스크립트가 아예 실행되지 않을 때(오래된 브라우저 등): 모든 작업을 한 페이지에 나열 */
+.static{display:none}
+html.flat,html.flat body{overflow-y:auto;height:auto}
+body.flat #gl,body.flat .row,body.flat .nav,body.flat .tip,body.flat .shelf{display:none!important}
+body.flat .word{position:static;opacity:1;font-size:clamp(64px,14vw,180px);padding:8vh 6vw 0}
+body.flat .static{display:block;padding:0 6vw 64px;max-width:1100px}
+.static h2{font:700 clamp(28px,4vw,44px)/1.1 "Abhaya Libre",var(--serif);margin:64px 0 12px}
+.static h3{font:400 clamp(22px,2.6vw,30px)/1.15 var(--sans);margin:0 0 6px}
+.static article{border-top:1px solid #222;padding:36px 0}
+.static .meta{opacity:.6;font-size:14px;margin:0 0 14px}
+.static dl{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:15px;margin:0 0 18px}
+.static dt{opacity:.55}
+.static dd{margin:0}
+.static .pics{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px}
+.static .pics img{height:min(60vh,520px);width:auto;flex:none;border-radius:3px}
+.static p{max-width:62ch;line-height:1.6;opacity:.88}
+.static a{text-decoration:underline;text-underline-offset:3px}
+body.flat .legal{position:static;display:block;padding:0 6vw 28px}
 @media (max-width:760px){
   .nav{left:5vw;right:5vw;top:2.5vh;height:auto}
   .mid{gap:20px}
@@ -196,7 +226,9 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style>
 <h1 class="word" id="word">Mika</h1>
 <div class="row" id="row"></div>
-<canvas id="gl"></canvas>
+<canvas id="gl" aria-hidden="true"></canvas>
+<ul class="shelf" id="shelf" aria-label="Featured works"></ul>
+<main class="static" id="static"></main>
 <footer class="legal">© 2026 Mika. All rights reserved. <br>Images © their respective photographers, used with permission.</footer>
 <div class="tip" id="tip"></div>
 <div class="sr" id="list" aria-label="Projects"></div>
@@ -310,21 +342,31 @@ function fitWord() {
   const top = phone ? innerHeight * .14 : Math.max(innerHeight * .14, $('nav').getBoundingClientRect().bottom + 16);
   el.style.top = top + 'px';
   $('row').style.top = (top + fs * (phone ? 1.2 : 1.12)) + 'px'; // 카테고리 줄은 이름 바로 아래
+  if (document.body.classList.contains('nogl')) $('shelf').style.marginTop = ($('row').getBoundingClientRect().bottom + window.scrollY + innerHeight * .07) + 'px'; // 3D 없을 때 표지 격자 위치
 }
 fitWord();
 
 /* ---------- renderer & scene ---------- */
 const canvas = $('gl');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+// WebGL(3D)을 쓸 수 없는 브라우저에서도 사이트가 멈추지 않도록: 실패하면 GL = false, 책 대신 표지 격자로
+let GL = true, renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+  if (!renderer.getContext()) throw new Error('no WebGL context');
+} catch (err) {
+  console.warn('WebGL unavailable, showing the cover grid instead.', err);
+  GL = false;
+  renderer = { setPixelRatio() {}, setSize() {}, render() {}, dispose() {}, capabilities: { getMaxAnisotropy: () => 1 }, domElement: canvas };
+  document.documentElement.classList.add('nogl'); document.body.classList.add('nogl');
+}
+canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); goFlatShelf(); }); // 도중에 3D가 꺼져도 격자로
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight, false);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.05;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
-const pm = new THREE.PMREMGenerator(renderer);
-const env = pm.fromScene(new RoomEnvironment(), .04).texture;
-scene.environment = env;
+if (GL) { const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), .04).texture; }
 const key = new THREE.DirectionalLight(0xfff3e4, 2.4); key.position.set(-4, 6, 6); scene.add(key);
 const rim = new THREE.DirectionalLight(0xbfd2ff, 1.1); rim.position.set(6, 3, -4); scene.add(rim);
 scene.add(new THREE.AmbientLight(0xffffff, .12));
@@ -455,6 +497,21 @@ for (let i = 0; i < N; i++) {
   books.push({ i, pi, g, mesh, y: -3, vy: 0, z: 0, vz: 0 });
 }
 const meshes = books.map(b => b.mesh);
+
+/* ---------- 3D를 못 쓸 때: 대표작 표지 격자 ---------- */
+const shelf = $('shelf');
+function buildShelf() {
+  shelf.innerHTML = FEAT.map(pi => { const p = P[pi];
+    const src = p.cover || art(p, pi, 400, 600).toDataURL('image/jpeg', .85);
+    return `<li><button data-p="${pi}" data-cat="${esc(p.category)}" aria-label="${esc(p.title)}${p.year ? ', ' + esc(p.year) : ''}"><img src="${esc(src)}" alt="" loading="lazy"></button></li>`; }).join('');
+}
+function shelfFilter() {
+  const c = hoverCat || pinCat;
+  shelf.classList.toggle('filter', !!c);
+  for (const b of shelf.querySelectorAll('button')) b.classList.toggle('on', !!c && b.dataset.cat === c);
+}
+function goFlatShelf() { if (!GL && shelf.children.length) return; GL = false; document.documentElement.classList.add('nogl'); document.body.classList.add('nogl'); buildShelf(); fitWord(); hideTip(); }
+if (!GL) buildShelf();
 const slot = (g, p) => g.position.set(1.55 - p * GAP, -1.12, .9 - p * GAP * .4); // 줄에서 p번째 자리
 function placeBooks() { // 컴퓨터는 고정, 휴대폰만 순환 (맨 앞 바깥 자리에 대기 중인 책은 숨김)
   for (const b of books) { const p = innerWidth > 760 ? b.i : ((b.i - off + 1) % N + N) % N - 1; slot(b.g, p); b.g.visible = p > -.98; }
@@ -530,6 +587,7 @@ document.addEventListener('pointerleave', () => { inside = false; hideTip(); });
 addEventListener('blur', () => { inside = false; hideTip(); });
 const ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 function pick(x, y) {
+  if (!GL) return null;
   ndc.set(x / innerWidth * 2 - 1, -(y / innerHeight) * 2 + 1);
   ray.setFromCamera(ndc, camera);
   const hit = ray.intersectObjects(meshes, false).find(h => h.object.parent.visible);
@@ -567,14 +625,15 @@ addEventListener('pointerup', e => {
 
 /* ---------- category hover ---------- */
 const row = $('row');
-row.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b) hoverCat = b.dataset.cat || '*'; });
-row.addEventListener('pointerout', () => { hoverCat = null; });
-row.addEventListener('focusin', e => { hoverCat = e.target.dataset.cat || '*'; });
-row.addEventListener('focusout', () => { hoverCat = null; });
+row.addEventListener('pointerover', e => { const b = e.target.closest('button'); if (b) hoverCat = b.dataset.cat || '*'; shelfFilter(); });
+row.addEventListener('pointerout', () => { hoverCat = null; shelfFilter(); });
+row.addEventListener('focusin', e => { hoverCat = e.target.dataset.cat || '*'; shelfFilter(); });
+row.addEventListener('focusout', () => { hoverCat = null; shelfFilter(); });
 /* 카테고리를 누르면 그 책들이 올라온 채로 고정됩니다. 같은 카테고리를 다시 누르거나 빈 곳·Esc로 풀립니다. */
 function setPin(c) {
   pinCat = c || null;
   for (const b of row.children) b.setAttribute('aria-pressed', String((b.dataset.cat || null) === pinCat));
+  shelfFilter();
 }
 setPin(null);
 row.addEventListener('click', e => { const b = e.target.closest('button'); if (b) setPin(b.dataset.cat && b.dataset.cat !== pinCat ? b.dataset.cat : null); });
@@ -585,6 +644,7 @@ const K = 70, C = 12.5, v3 = new THREE.Vector3();
 const t0 = performance.now(); let last = t0;
 function screenOf(obj, y = .1) { v3.set(0, y, 0); obj.localToWorld(v3); v3.project(camera); return [(v3.x + 1) / 2 * innerWidth, (1 - v3.y) / 2 * innerHeight]; }
 function frame(now) {
+  if (!GL) return; // 3D 없음: 애니메이션 멈춤
   const t = (now - t0) / 1000, dt = Math.min(.05, (now - last) / 1000); last = now;
   if (!drag && offV) { // 손을 뗀 뒤 관성으로 조금 더 흘러가다 멈춤
     off += offV * dt; offV *= Math.exp(-3.2 * dt); if (Math.abs(offV) < .02) offV = 0; placeBooks();
@@ -759,7 +819,48 @@ $('word').animate([{ opacity: 0, transform: 'translateY(4vh)', filter: 'blur(14p
 fade($('nav'), 'translateY(-1.2vh)', 700);
 fade(row, 'translateY(1.2vh)', 850);
 requestAnimationFrame(frame);
+window.__siteReady = true; // 아래 안전장치에게 '정상 실행됨'을 알림
 }
 </script>
+<script>
+/* 안전장치: 3D 라이브러리를 못 불러오거나 아주 오래된 브라우저라 위 스크립트가 아예 실행되지 않으면,
+   모든 작업과 소개를 한 페이지에 평범하게 나열합니다. (일부러 옛날 문법으로 작성) */
+(function () {
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function flat() {
+    if (window.__siteReady || document.documentElement.className.indexOf('flat') > -1) return;
+    var S = window.SITE || {}, P = window.PROJECTS || [], h = '';
+    var word = document.getElementById('word'); if (word) word.innerHTML = esc(S.wordmark || S.name || 'Mika') + '<div style="font:400 18px/1.4 Inter,system-ui,sans-serif;margin-top:12px;opacity:.75">' + esc(S.logo || '') + '</div>';
+    h += '<h2>' + esc(S.fullName || S.name || '') + '</h2>';
+    String(S.about || '').split(/\n\s*\n/).forEach(function (t) { h += '<p>' + esc(t) + '</p>'; });
+    h += '<dl>' + (S.education ? '<dt>Education</dt><dd>' + esc(S.education) + '</dd>' : '');
+    if (S.certifications && S.certifications.length) h += '<dt>Certifications</dt><dd>' + S.certifications.map(esc).join('<br>') + '</dd>';
+    if (S.instagram) h += '<dt>Instagram</dt><dd><a href="https://www.instagram.com/' + esc(S.instagram) + '/">@' + esc(S.instagram) + '</a></dd>';
+    h += '</dl><h2>All works</h2>';
+    P.forEach(function (p) {
+      if (p.soon) return;
+      h += '<article><h3>' + esc(p.title) + '</h3><p class="meta">' + esc(p.year) + ' · ' + esc(p.category) + '</p><dl>';
+      if (p.role) h += '<dt>Role</dt><dd>' + esc(p.role) + '</dd>';
+      if (p.location || S.location) h += '<dt>Location</dt><dd>' + esc(p.location || S.location) + '</dd>';
+      if (p.tools) h += '<dt>Details</dt><dd>' + esc(p.tools) + '</dd>';
+      if (p.credits) h += '<dt>Credits</dt><dd>' + [].concat(p.credits).map(esc).join('<br>') + '</dd>';
+      h += '</dl>';
+      var links = [];
+      if (p.video) links.push('<a href="' + esc(p.video) + '">Watch the film</a>');
+      if (p.link) links.push('<a href="' + esc(p.link) + '">' + esc(p.linkLabel || 'View full project') + '</a>');
+      if (p.reel) links.push('<a href="' + esc(p.reel) + '">Watch the reel</a>');
+      if (links.length) h += '<p>' + links.join(' · ') + '</p>';
+      var imgs = (p.video ? (p.images || []).slice(1) : (p.images || []));
+      if (!imgs.length && p.cover) imgs = [p.cover];
+      h += '<div class="pics">' + imgs.map(function (src, k) { return '<img src="' + esc(src) + '" alt="' + esc(p.title) + ', image ' + (k + 1) + '" loading="lazy">'; }).join('') + '</div></article>';
+    });
+    document.getElementById('static').innerHTML = h;
+    document.documentElement.className += ' flat'; document.body.className += ' flat';
+  }
+  window.addEventListener('error', function (e) { if (e && e.message && /three|import|module|WebGL/i.test(e.message)) setTimeout(flat, 50); });
+  window.addEventListener('load', function () { setTimeout(flat, 1500); });
+})();
+</script>
+<noscript><p style="position:relative;z-index:5;padding:40vh 6vw 0;font:16px/1.6 system-ui,sans-serif;color:#fff">This portfolio needs JavaScript. Please turn it on, or visit <a href="https://www.instagram.com/dat.sfunn/" style="color:#fff">@dat.sfunn</a> on Instagram.</p></noscript>
 </body>
 </html>

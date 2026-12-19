@@ -50,6 +50,11 @@ Popup images go in `works/` as JPEGs about 1600–1920px wide.
 - Copyright line (`footer.legal`, owner's request): "© 2026 Mika. All rights reserved. Images © their respective photographers, used with permission." Tiny (9px, 35% opacity), one line bottom-left on desktop, two centred lines on phones. Class is `legal` because `.copy` is already used by the email box.
 - The "Sample projects shown…" notice was removed at the owner's request.
 
+## Fallbacks (browser compatibility, for the IFM application)
+- **No WebGL**: `new THREE.WebGLRenderer` is wrapped in try/catch. On failure `GL = false`, a do-nothing renderer stands in, `html/body.nogl` is set and the featured covers show as an HTML grid (`#shelf`, `buildShelf()`) below the category row; the page scrolls. Cards are buttons (`data-p`) that open the same popups; category hover/pin dims the other cards (`shelfFilter()`); All works, Who is Mika…, Prev/Next, gallery all work as usual. A lost WebGL context mid-visit also switches to the grid (`goFlatShelf()`).
+- **Script can't run at all** (3D library blocked, very old browser): the module sets `window.__siteReady`; a plain ES5 safety script at the end of `<body>` waits 1.5 s after load and, if not ready, builds a one-page listing (`#static`, `html/body.flat`): wordmark, About, then every work with Role, Location, Details, Credits, links and its images. `<noscript>` shows a short note with the Instagram link.
+- To test: copy `index.html` to a temp file that disables `getContext('webgl')` (grid) or points the `three` import map at a bad URL (listing), serve it, check, then delete the temp file.
+
 ## Checking it
 Serve the folder, don't open the file directly (covers won't load from `file://`):
 `python3 -m http.server 8000` in this folder, then open `http://localhost:8000` in Safari and Chrome. Check: wave motion, popup blur, all covers show photos, phone layout (≤760px).
