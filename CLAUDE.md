@@ -6,7 +6,7 @@ The owner is not a coder: explain things simply, in Korean, and make the changes
 ## What it is
 - One page, `index.html`: black page, big serif wordmark "by. mika" (`SITE.wordmark`; `SITE.name` "Mika" stays the tab title), and a diagonal row of 24 3D hardcover books (`N`, size `BS` = 1.3, spacing `GAP` = .72) (Three.js r160 from jsDelivr via an import map).
 - Books rise in a springy wave under the cursor. Clicking a book opens a popup: gallery (or a YouTube play button first, for videos) on the left; date · category, title, Role, Details, Credits, "Watch the film" on the right.
-- Nav: "All works ⌄" (list of all projects; renamed from Work, and the All works button in the category row was removed at the owner's request), "Who is Mika…" (the About popup; owner renamed it from About). Contact / Email / View CV were removed at the owner's request.
+- Nav: "Personal works" (orange #e8641c, between All works and Who is Mika…; opens the list filtered to projects with `personal: true`; Shana Portfolio Work is the only one so far, owner's request) and "All works ⌄" (list of all projects; renamed from Work, and the All works button in the category row was removed at the owner's request), "Who is Mika…" (the About popup; owner renamed it from About). Contact / Email / View CV were removed at the owner's request.
 - Category row under the wordmark: Film & Music Video, Visual Archive, Image & Styling (no All works button). Hovering one lifts its books; clicking pins that category's books raised (cursor wave off) so they are easy to click; click it again, empty space or Esc to unpin.
 - **Books = featured works only; Work list = full archive.** A project with `featured: false` stays in the Work list (and Previous/Next, newest first) but gets no book. Books repeat the featured works in PROJECTS order around the 24 books. The owner changes the featured set from time to time.
 
@@ -67,6 +67,6 @@ Serve the folder, don't open the file directly (covers won't load from `file://`
 - After every change: commit, then `git push` (GitHub CLI is at `~/.local/bin/gh`, signed in as Seo-minhyoung). The live site updates about a minute after the push.
 
 ## Not done yet
-- Visual Archive: all 4 real (KANDI 25 F/W, Hey Girl album cover, Timid Freak 25 S/S, dita ‘R.I.P’ Visualiser). Image & Styling: 3 real (Yee Yeon Profile, Ewoll Profile, Shana Personal Work). The last sample was turned into a "Coming Soon" placeholder (`soon: true`, orange cover with a black title (`ink`), first in PROJECTS so it is the front book and top of the Work list).
+- Visual Archive: all 4 real (KANDI 25 F/W, Hey Girl album cover, Timid Freak 25 S/S, dita ‘R.I.P’ Visualiser). Image & Styling: 3 real (Yee Yeon Profile, Ewoll Profile, Shana Portfolio Work). The last sample was turned into a "Coming Soon" placeholder (`soon: true`, orange cover with a black title (`ink`), first in PROJECTS so it is the front book and top of the Work list).
 - Timid Freak 25 S/S: 11 photos in so far (`works/timid-freak-1…11.jpg`, `-3` is the main/cover shot); the owner has more to add later.
 - About: intro text is the owner's own (Dec 2026), two paragraphs split by a blank line (`\n\n` in `SITE.about`); Instagram @dat.sfunn shown instead of email; education has no university name yet; CV link not set.

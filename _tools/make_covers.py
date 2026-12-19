@@ -19,7 +19,7 @@ poster(S + 'rip-visualiser.jpg', 'dita ‘R.I.P’\nVisualiser', 'Apr 2026', W +
 poster(S + 'kandi.jpg', 'KANDI\n25 F/W', 'Aug 2025', W + 'c-kandi.jpg', 0.5, 'Stylist')
 poster(S + 'yee-yeon.jpg', 'Yee Yeon\nProfile', 'Dec 2025', W + 'c-yee-yeon.jpg', 0.0, 'Stylist')
 poster(S + 'ewoll.jpg', 'Ewoll\nProfile', 'Dec 2025', W + 'c-ewoll.jpg', 0.0, 'Stylist')
-poster(S + 'shana.jpg', 'Shana\nPersonal Work', 'Mar 2025', W + 'c-shana.jpg', 1.0, 'Stylist', glow=235)
+poster(S + 'shana.jpg', 'Shana\nPortfolio Work', 'Mar 2025', W + 'c-shana.jpg', 1.0, 'Stylist', glow=235)
 poster(S + 'timid-freak-main.jpg', 'Timid Freak\n25 S/S', 'Dec 2024', W + 'c-timid-freak.jpg', 0.0, 'Stylist', ink=(110, 18, 32), glow=235)  # burgundy title
 
 # Finished artwork that already carries its own title (album covers): image on top, role/date band below
