@@ -22,20 +22,20 @@ Everything editable is in the `<script>` near the top of `index.html`:
 - **Titles**: `Artist ‘Song’ MV`; Korean name in brackets only in the popup title (e.g. `Pagaehun (박태훈) ‘Hey Girl’ MV`). Curly quotes ‘ ’.
 - **Details**: one line of concept in industry terms, e.g. `Concept: Indie sleaze · After-hours club · Retro glam`.
 - **Credits**: keep production company, director(s), co-creatives, producer(s), DoP / photographer, art director, hair & make-up, talent/model, agency, management. Drop crew assistants, technicians, label staff. Merge one person's roles into one line. Talent label follows the person: `Model:` for models (Ewoll), `Talent:` for people who also act (Yee Yeon). Never put the owner's Korean name (Hangul) on the site; the romanised full name appears only as the About title (`SITE.fullName` = `Mika (Minhyoung Seo)`, the owner's request), nowhere else.
-- **Fonts**: Abhaya Libre Bold (wordmark "by. mika" and the About name title), Inter regular for popup work titles (owner preferred plain over serif), Libre Caslon Display (other headings), Inter (UI), Pretendard for any Korean text.
+- **Fonts**: Abhaya Libre Bold (wordmark "by. mika" and the About name title), Inter SemiBold for book cover titles, Inter regular for popup work titles (owner preferred plain over serif), Libre Caslon Display (other headings), Inter (UI), Pretendard for any Korean text.
 - Video popups: the first slide shows the YouTube thumbnail (`maxresdefault`, falls back to `hqdefault`) with a play button; the project's first image is NOT shown for video projects (it is only the old poster), later images follow as extra slides.
 - Popup gallery is an endless loop (owner's request): a copy of the last image sits before the first and a copy of the first after the last (`.clone`), so Next on the last image keeps sliding forward into image 1 (and Previous on 1 slides back into the last); when it stops on a copy it silently jumps to the real one (`settle()`). Works for buttons, arrow keys and swipes. Counter ignores the copies (`track.dataset.n`).
 - Popup titles are auto-shrunk to fit at most 2 lines (`fitTitle()`).
 - Video embeds only play on a real hosted site; in a preview or a file opened by double-click the play button opens YouTube in a new tab instead (by design).
 
 ## Book covers (`works/c-*.jpg`, 800×1200, made by script)
-Style: photo fills the whole cover; title top-left in **Libre Caslon Text Bold**, dark brown on light backgrounds and cream on dark ones (chosen automatically), with a soft shadow; role bottom-left and date bottom-right in white Inter semibold over a soft dark fade. Titles may wrap; break lines by meaning (artist / ‘song’ MV), avoid a lone word on the last line.
+Style: photo fills the whole cover; title top-left in **Inter SemiBold (600)**, the same family as the category row (owner switched from Libre Caslon Text Bold for a cleaner look, Dec 2026; the code-drawn Coming Soon cover matches), dark brown on light backgrounds and cream on dark ones (chosen automatically), with a soft shadow; role bottom-left and date bottom-right in white Inter semibold over a soft dark fade. Titles may wrap; break lines by meaning (artist / ‘song’ MV), avoid a lone word on the last line.
 Finished artwork that already has its own title (album covers) uses `band()`: whole image on top, black band below with role and date.
 
 To add or change a cover:
 1. Put the original image in `_tools/source/`.
 2. Add or edit its line in `_tools/make_covers.py` (`focus_x` moves the crop sideways, `zoom` crops tighter).
-3. Run `python3 _tools/make_covers.py` (needs `pip3 install pillow numpy`), look at the result, then point `cover:` in `index.html` at it.
+3. Run `python3 _tools/make_covers.py` (needs `pip3 install pillow numpy`), look at the result, then point `cover:` in `index.html` at it. Covers are linked with `?v=N`; after remaking covers, bump N in `index.html` so browsers fetch the new images.
 Popup images go in `works/` as JPEGs about 1600–1920px wide.
 
 ## Layout

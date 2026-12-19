@@ -8,9 +8,10 @@ CREAM = (248, 242, 230)
 W, H = 800, 1200
 
 
-def title_font(size=62):
-    f = ImageFont.truetype(FONTS + '/LibreCaslonText.ttf', size)
-    f.set_variation_by_axes([700])
+def title_font(size=60):
+    # 사이트 카테고리 글씨와 같은 Inter (조금 굵게, 600)
+    f = ImageFont.truetype(FONTS + '/Inter.ttf', size)
+    f.set_variation_by_axes([32, 600])
     return f
 
 
