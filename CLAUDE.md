@@ -60,6 +60,6 @@ Serve the folder, don't open the file directly (covers won't load from `file://`
 - After every change: commit, then `git push` (GitHub CLI is at `~/.local/bin/gh`, signed in as Seo-minhyoung). The live site updates about a minute after the push.
 
 ## Not done yet
-- Visual Archive: all 4 real (KANDI 25 F/W, Hey Girl album cover, Timid Freak 25 S/S, dita ‘R.I.P’ Visualiser). Image & Styling: 3 real (Yee Yeon Profile, Ewoll Profile, Shana Personal Work). The last sample was turned into a "Coming Soon" placeholder (`soon: true`, orange cover, first in PROJECTS so it is the front book and top of the Work list).
+- Visual Archive: all 4 real (KANDI 25 F/W, Hey Girl album cover, Timid Freak 25 S/S, dita ‘R.I.P’ Visualiser). Image & Styling: 3 real (Yee Yeon Profile, Ewoll Profile, Shana Personal Work). The last sample was turned into a "Coming Soon" placeholder (`soon: true`, orange cover with a black title (`ink`), first in PROJECTS so it is the front book and top of the Work list).
 - Timid Freak 25 S/S: 11 photos in so far (`works/timid-freak-1…11.jpg`, `-3` is the main/cover shot); the owner has more to add later.
 - About: intro text is the owner's own (Dec 2026), two paragraphs split by a blank line (`\n\n` in `SITE.about`); Instagram @dat.sfunn shown instead of email; education has no university name yet; CV link not set.
