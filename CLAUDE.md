@@ -29,7 +29,7 @@ Everything editable is in the `<script>` near the top of `index.html`:
 - Video embeds only play on a real hosted site; in a preview or a file opened by double-click the play button opens YouTube in a new tab instead (by design).
 
 ## Book covers (`works/c-*.jpg`, 800×1200, made by script)
-Style: photo fills the whole cover; title top-left in **Abhaya Libre Bold** (`_tools/fonts/AbhayaLibre-Bold.ttf`, size 74), the same font as the wordmark "by. mika" (owner's choice, Dec 2026, after trying Libre Caslon Text Bold and Inter SemiBold; the code-drawn Coming Soon cover matches), dark brown on light backgrounds and cream on dark ones (chosen automatically), with a soft shadow; role bottom-left and date bottom-right in white Inter semibold over a soft dark fade. Titles may wrap; break lines by meaning (artist / ‘song’ MV), avoid a lone word on the last line.
+Style: photo fills the whole cover; title top-left in **Abhaya Libre Bold** (`_tools/fonts/AbhayaLibre-Bold.ttf`, size 74, thickened with a 2px same-colour outline `TITLE_BOLD` for readability, owner's request), the same font as the wordmark "by. mika" (owner's choice, Dec 2026, after trying Libre Caslon Text Bold and Inter SemiBold; the code-drawn Coming Soon cover matches), dark brown on light backgrounds and cream on dark ones (chosen automatically), with a soft shadow; role bottom-left and date bottom-right in white Inter semibold over a soft dark fade. Titles may wrap; break lines by meaning (artist / ‘song’ MV), avoid a lone word on the last line.
 Finished artwork that already has its own title (album covers) uses `band()`: whole image on top, black band below with role and date.
 
 To add or change a cover:

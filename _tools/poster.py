@@ -8,6 +8,9 @@ CREAM = (248, 242, 230)
 W, H = 800, 1200
 
 
+TITLE_BOLD = 2  # 제목을 더 굵게: 글자 테두리를 같은 색으로 2px 두껍게
+
+
 def title_font(size=74):
     # 사이트 이름 "by. mika"와 같은 Abhaya Libre Bold
     return ImageFont.truetype(FONTS + '/AbhayaLibre-Bold.ttf', size)
@@ -19,8 +22,8 @@ def sans_font(size=28):
     return f
 
 
-def draw_text_with_shadow(base, items, shadow_rgb, blur=10, alpha=170):
-    """items: list of (xy, text, font, fill, anchor)"""
+def draw_text_with_shadow(base, items, shadow_rgb, blur=10, alpha=170, bold=0):
+    """items: list of (xy, text, font, fill, anchor); bold: extra outline (px) in the text colour to thicken it"""
     sh = Image.new('L', base.size, 0)
     sd = ImageDraw.Draw(sh)
     for xy, t, f, _, anc in items:
@@ -29,7 +32,7 @@ def draw_text_with_shadow(base, items, shadow_rgb, blur=10, alpha=170):
     base.paste(Image.new('RGB', base.size, shadow_rgb), (0, 0), sh)
     d = ImageDraw.Draw(base)
     for xy, t, f, fill, anc in items:
-        d.text(xy, t, font=f, fill=fill, anchor=anc)
+        d.text(xy, t, font=f, fill=fill, anchor=anc, stroke_width=bold, stroke_fill=fill)
 
 
 def wrap(d, title, f, maxw):
@@ -74,7 +77,7 @@ def poster(src_path, title, year, out, focus_x=0.5, role='Stylist', zoom=1.0, in
     d = ImageDraw.Draw(b); f = title_font()
     lines = wrap(d, title, f, W - 96)
     items = [((48, 112 + i * 70), l, f, ink or (BROWN if light else CREAM), 'ls') for i, l in enumerate(lines)]
-    draw_text_with_shadow(b, items, (250, 245, 236) if light else (0, 0, 0), blur=12, alpha=glow or (150 if light else 190))
+    draw_text_with_shadow(b, items, (250, 245, 236) if light else (0, 0, 0), blur=12, alpha=glow or (150 if light else 190), bold=TITLE_BOLD)
     footer(b, role, year)
     b.save(out, quality=88)
 
