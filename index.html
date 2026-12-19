@@ -109,7 +109,7 @@ window.PROJECTS = [
     images: ["works/my-favorite-view-1.jpg", "works/my-favorite-view-2.jpg", "works/my-favorite-view-3.jpg", "works/my-favorite-view-4.jpg", "works/my-favorite-view-5.jpg", "works/my-favorite-view-6.jpg", "works/my-favorite-view-7.jpg", "works/my-favorite-view-8.jpg"],
     video: "https://www.youtube.com/watch?v=QKJqgSgI-7Y",
     link: "", color: "", accent: "" },
-  { title: "Shana Portfolio Work", year: "Mar 2025", category: "Image & Styling", personal: true, role: "Stylist (TAMF)", tools: "Concept: Eclecticism · Whimsical vintage · Playfulness · Retro French chic",
+  { title: "Shana Portfolio Work", year: "Mar 2025", category: "Image & Styling", role: "Stylist (TAMF)", tools: "Concept: Eclecticism · Whimsical vintage · Playfulness · Retro French chic",
     credits: ["Photographer: Hamyung Kim", "Make-up: Jeong Hyun Kwon", "Model: Shana", "Agency: TAMF"],
     summary: "A personal shoot with model Shana in a sunlit living room. A multicolour striped knit set with a tie-front top, a sheer lace collar, pale blue opaque tights and black lace-up flats, played against a white sofa, plaid and sage cushions and an old red book. A second look moves to the bedroom: a white smocked cami and shorts edged in black lace with ribbon ties, under a sheer crinkled linen shirt. A third look: an off-shoulder teal fringed knit over polka-dot shorts, charcoal tights, pale green openwork socks, black lace-up flats and a white shoulder bag.",
     cover: "works/c-shana.jpg?v=5",
@@ -157,7 +157,7 @@ window.PROJECTS = [
   <a class="logo" href="#" id="home"><span class="lt"><b id="logo-name">Stylist &amp; Creative Director</b><small id="logo-sub"></small></span></a>
   <nav class="mid">
     <button data-open="index">All works <svg viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M1 1l4 4 4-4"/></svg></button>
-    <button data-open="personal" class="pers">Personal works</button>
+    <button data-open="personal" class="pers">Self-initiated</button>
     <button data-open="about">Who is Mika…</button>
   </nav>
 </header>
@@ -764,7 +764,7 @@ function openProject(pi, bookIndex) {
 function openIndex(cat, personal) {
   panel.classList.add('text'); cur = -1; sel = -1;
   const list = P.map((p, i) => [p, i]).filter(([p]) => (!cat || p.category === cat) && (!personal || p.personal)).sort(newest);
-  info.innerHTML = `<p class="meta">${personal ? 'Personal works' : cat ? esc(cat) : 'All works'} · ${list.length}</p><h2 id="m-title">${personal ? 'Personal works' : 'Selected works'}</h2>
+  info.innerHTML = `<p class="meta">${personal ? 'Self-initiated' : cat ? esc(cat) : 'All works'} · ${list.length}</p><h2 id="m-title">${personal ? 'Self-initiated work' : 'Selected works'}</h2>${personal && !list.length ? '<p class="sum">My own creative projects, made on my own initiative. Coming soon.</p>' : ''}
     <ul class="idx">${list.map(([p, i]) => `<li><button data-p="${i}"><span>${esc(p.year)}</span><b>${esc(p.title)}</b><span>${esc(p.category)}</span></button></li>`).join('')}</ul>`;
   show();
 }
