@@ -681,7 +681,7 @@ function frame(now) {
     const b = onUI(document.elementFromPoint(px, py) || document.body) ? null : pick(px, py);
     if (b) {
       hoverBook = b.i;
-      if (hovered !== b.pi) { tip.innerHTML = `${esc(P[b.pi].title)}<span>${esc(P[b.pi].year)}</span>`; hovered = b.pi; }
+      if (hovered !== b.pi) { tip.innerHTML = `${esc(P[b.pi].soon ? 'New work maybe..' : P[b.pi].title)}<span>${esc(P[b.pi].year)}</span>`; hovered = b.pi; }
       tip.style.opacity = 1; tip.style.transform = `translate(${px + 16}px,${py + 18}px)`; document.body.classList.add('hand');
     } else hideTip();
   }
